@@ -1,0 +1,3617 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🐱 MÈO MEME SINH HỌC 11 – BÀI TIẾT & CÂN BẰNG NỘI MÔI | Jumpscare Showdown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Chakra+Petch:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #101014;
+      --bg-card: rgba(24, 24, 34, 0.88);
+      --bg-card-solid: #181822;
+      --neon-red: #FF3158;
+      --electric-purple: #8B5CF6;
+      --highlight-yellow: #FFD43B;
+      --correct-green: #22C55E;
+      --wrong-red: #EF4444;
+      --text-white: #FFFFFF;
+      --text-muted: #A1A1AA;
+      --border-glow: 0 0 18px rgba(139, 92, 246, 0.45);
+      --red-glow: 0 0 25px rgba(255, 49, 88, 0.65);
+      --green-glow: 0 0 25px rgba(34, 197, 94, 0.65);
+      --yellow-glow: 0 0 22px rgba(255, 212, 59, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-main);
+      color: var(--text-white);
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 90;
+      pointer-events: none;
+    }
+
+    .bg-grid-overlay {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(139, 92, 246, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 92, 246, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .boss-mode-bg {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255, 49, 88, 0.16) 0%, rgba(16, 16, 20, 0.95) 75%);
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    body.boss-active .boss-mode-bg {
+      opacity: 1;
+      animation: bossPulseBg 1.8s infinite alternate ease-in-out;
+    }
+
+    @keyframes bossPulseBg {
+      0% { background: radial-gradient(circle at center, rgba(255, 49, 88, 0.12) 0%, rgba(16, 16, 20, 0.96) 75%); }
+      100% { background: radial-gradient(circle at center, rgba(255, 49, 88, 0.34) 0%, rgba(45, 5, 15, 0.96) 80%); }
+    }
+
+    .boss-hazard-bar {
+      position: fixed;
+      left: 0;
+      width: 100%;
+      height: 10px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--neon-red),
+        var(--neon-red) 20px,
+        #101014 20px,
+        #101014 40px
+      );
+      z-index: 45;
+      display: none;
+      box-shadow: 0 0 15px var(--neon-red);
+    }
+    .boss-hazard-bar.top { top: 64px; }
+    .boss-hazard-bar.bottom { bottom: 0; }
+    body.boss-active .boss-hazard-bar {
+      display: block;
+      animation: slideHazard 1s linear infinite;
+    }
+    @keyframes slideHazard {
+      from { background-position: 0 0; }
+      to { background-position: 56.5px 0; }
+    }
+
+    /* TOP NAVIGATION / CONTROL BAR */
+    .top-bar {
+      position: relative;
+      z-index: 50;
+      height: 64px;
+      width: 100%;
+      background: rgba(16, 16, 20, 0.92);
+      border-bottom: 2px solid rgba(139, 92, 246, 0.35);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      gap: 10px;
+    }
+
+    body.boss-active .top-bar {
+      border-bottom-color: var(--neon-red);
+      box-shadow: 0 4px 20px rgba(255, 49, 88, 0.3);
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+      color: var(--text-white);
+      cursor: pointer;
+    }
+
+    .brand-mini .badge-cat {
+      background: linear-gradient(135deg, var(--neon-red), var(--electric-purple));
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      box-shadow: 0 0 12px rgba(255, 49, 88, 0.5);
+    }
+
+    /* Progress Dots */
+    .progress-track {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .progress-step {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: all 0.25s ease;
+    }
+
+    .progress-step.active {
+      background: var(--electric-purple);
+      color: var(--text-white);
+      border-color: var(--highlight-yellow);
+      transform: scale(1.15);
+      box-shadow: 0 0 12px var(--electric-purple);
+    }
+
+    .progress-step.boss-step {
+      border-color: var(--neon-red);
+      color: var(--neon-red);
+    }
+
+    .progress-step.boss-step.active {
+      background: var(--neon-red);
+      color: #fff;
+      box-shadow: 0 0 14px var(--neon-red);
+    }
+
+    .progress-step.done-correct {
+      background: var(--correct-green);
+      color: #052e16;
+      border-color: #86efac;
+    }
+
+    .progress-step.done-wrong {
+      background: var(--wrong-red);
+      color: #fff;
+      border-color: #fca5a5;
+    }
+
+    /* Controls Group */
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .stat-pill {
+      background: rgba(255, 212, 59, 0.12);
+      border: 1px solid rgba(255, 212, 59, 0.45);
+      color: var(--highlight-yellow);
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-white);
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(139, 92, 246, 0.25);
+      border-color: var(--electric-purple);
+      transform: translateY(-1px);
+    }
+
+    .ctrl-btn.active-toggle {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: var(--correct-green);
+      color: #86efac;
+    }
+
+    .ctrl-btn.off-toggle {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: var(--wrong-red);
+      color: #fca5a5;
+    }
+
+    .ctrl-btn.media-btn {
+      background: rgba(255, 212, 59, 0.16);
+      border-color: var(--highlight-yellow);
+      color: var(--highlight-yellow);
+    }
+
+    .ctrl-btn.media-btn:hover {
+      background: rgba(255, 212, 59, 0.3);
+    }
+
+    .volume-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 5px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .volume-slider {
+      width: 60px;
+      accent-color: var(--neon-red);
+      cursor: pointer;
+    }
+
+    /* MAIN STAGE CONTAINER */
+    .stage-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: calc(100vh - 64px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 32px;
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      max-width: 1560px;
+      height: 100%;
+      max-height: 920px;
+      flex-direction: column;
+      justify-content: center;
+      animation: screenEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes screenEnter {
+      0% { opacity: 0; transform: scale(0.95) translateY(12px); filter: brightness(1.5); }
+      100% { opacity: 1; transform: scale(1) translateY(0); filter: brightness(1); }
+    }
+
+    .glitch-transition {
+      animation: glitchAnim 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    }
+
+    @keyframes glitchAnim {
+      0% { transform: translate(0) scale(1); filter: hue-rotate(0deg); }
+      20% { transform: translate(-10px, 6px) scale(1.03); filter: hue-rotate(90deg) contrast(1.8); }
+      40% { transform: translate(10px, -6px) scale(0.98); filter: invert(0.25); }
+      60% { transform: translate(-6px, -4px) scale(1.02); filter: hue-rotate(240deg); }
+      80% { transform: translate(6px, 4px) scale(0.99); }
+      100% { transform: translate(0) scale(1); filter: hue-rotate(0deg); }
+    }
+
+    /* =====================================================
+       SLIDE 1: INTRO SCREEN
+       ===================================================== */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      height: 100%;
+      background: var(--bg-card);
+      border: 2px solid rgba(139, 92, 246, 0.45);
+      border-radius: 28px;
+      padding: 36px 48px;
+      box-shadow: var(--border-glow), inset 0 0 60px rgba(139, 92, 246, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 49, 88, 0.16);
+      border: 1.5px solid var(--neon-red);
+      color: var(--highlight-yellow);
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 8px 18px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      box-shadow: 0 0 15px rgba(255, 49, 88, 0.35);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .main-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(2.5rem, 4.4vw, 4.1rem);
+      font-weight: 800;
+      line-height: 1.05;
+      text-transform: uppercase;
+      color: var(--text-white);
+      text-shadow: 
+        0 0 15px rgba(255, 49, 88, 0.7),
+        4px 4px 0px var(--neon-red),
+        -3px -3px 0px var(--electric-purple);
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .sub-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(1.35rem, 2.3vw, 2rem);
+      font-weight: 800;
+      color: var(--highlight-yellow);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-shadow: 0 0 18px rgba(255, 212, 59, 0.55);
+    }
+
+    .info-banner {
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.25), rgba(255, 49, 88, 0.2));
+      border-left: 5px solid var(--highlight-yellow);
+      padding: 15px 20px;
+      border-radius: 14px;
+      font-size: clamp(1.05rem, 1.4vw, 1.28rem);
+      font-weight: 700;
+      color: #f4f4f5;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary-giant {
+      background: linear-gradient(135deg, var(--neon-red) 0%, #d91b42 100%);
+      color: var(--text-white);
+      border: 2px solid #ff8da1;
+      padding: 16px 32px;
+      border-radius: 18px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      cursor: pointer;
+      box-shadow: var(--red-glow);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      animation: pulseBtn 2s infinite;
+    }
+
+    .btn-primary-giant:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 0 35px rgba(255, 49, 88, 0.95);
+      background: linear-gradient(135deg, #ff4769 0%, var(--neon-red) 100%);
+    }
+
+    @keyframes pulseBtn {
+      0%, 100% { box-shadow: 0 0 20px rgba(255, 49, 88, 0.65); }
+      50% { box-shadow: 0 0 36px rgba(255, 49, 88, 0.95), 0 0 12px var(--highlight-yellow); }
+    }
+
+    .btn-secondary-neon {
+      background: rgba(139, 92, 246, 0.18);
+      color: var(--text-white);
+      border: 2px solid var(--electric-purple);
+      padding: 15px 22px;
+      border-radius: 16px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary-neon:hover {
+      background: var(--electric-purple);
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.7);
+      transform: translateY(-2px);
+    }
+
+    /* =====================================================
+       PHOTOREALISTIC MEME CAT FRAME COMPONENT
+       ===================================================== */
+    .meme-showcase-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      max-height: 540px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #09090d;
+      border: 3px solid var(--electric-purple);
+      box-shadow: 0 0 30px rgba(139, 92, 246, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .meme-showcase-card img.real-cat-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
+    }
+
+    .meme-showcase-card:hover img.real-cat-photo {
+      transform: scale(1.04);
+    }
+
+    .meme-impact-top,
+    .meme-impact-bottom {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      text-align: center;
+      font-family: 'Anton', Impact, 'Arial Black', sans-serif;
+      font-size: clamp(1.3rem, 2.1vw, 2rem);
+      color: #FFFFFF;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      line-height: 1.15;
+      text-shadow:
+        3px 3px 0 #000,
+        -3px -3px 0 #000,
+        3px -3px 0 #000,
+        -3px 3px 0 #000,
+        0 4px 12px rgba(0,0,0,0.85);
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .meme-impact-top { top: 14px; }
+    .meme-impact-bottom { bottom: 16px; }
+
+    .meme-fx-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .math-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, transparent 30%, rgba(139, 92, 246, 0.35) 100%);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-around;
+      padding: 20px;
+      font-family: 'Courier New', monospace;
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: rgba(255, 255, 255, 0.85);
+      text-shadow: 0 0 8px var(--highlight-yellow);
+      animation: floatMath 3s infinite alternate ease-in-out;
+    }
+
+    @keyframes floatMath {
+      from { transform: scale(1) rotate(-1deg); }
+      to { transform: scale(1.06) rotate(1deg); }
+    }
+
+    .meme-badge-corner {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 8;
+      background: rgba(16, 16, 20, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--highlight-yellow);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      backdrop-filter: blur(6px);
+    }
+
+    /* =====================================================
+       SLIDE 2: RULES & WARNING
+       ===================================================== */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: stretch;
+      height: 100%;
+      background: var(--bg-card);
+      border: 2px solid rgba(255, 49, 88, 0.5);
+      border-radius: 28px;
+      padding: 32px 42px;
+      box-shadow: 0 0 30px rgba(255, 49, 88, 0.25);
+    }
+
+    .rules-header {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(1.9rem, 3vw, 2.6rem);
+      font-weight: 800;
+      color: var(--highlight-yellow);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      text-shadow: 0 0 15px rgba(255, 212, 59, 0.4);
+    }
+
+    .rules-list {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+      margin-bottom: 18px;
+    }
+
+    .rules-list li {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 4px solid var(--electric-purple);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: clamp(0.98rem, 1.3vw, 1.15rem);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .rules-list li span.rule-num {
+      background: var(--electric-purple);
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .warning-box-neon {
+      background: rgba(255, 49, 88, 0.16);
+      border: 2px solid var(--neon-red);
+      border-radius: 16px;
+      padding: 14px 20px;
+      color: #ffe4e8;
+      font-weight: 800;
+      font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+      line-height: 1.45;
+      margin-bottom: 20px;
+      box-shadow: 0 0 22px rgba(255, 49, 88, 0.35);
+      animation: warningPulse 1.6s infinite alternate;
+    }
+
+    @keyframes warningPulse {
+      from { border-color: var(--neon-red); transform: scale(1); }
+      to { border-color: var(--highlight-yellow); transform: scale(1.01); }
+    }
+
+    /* =====================================================
+       SLIDES 3 - 12: 10 QUESTIONS ARENA
+       ===================================================== */
+    .quiz-layout {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      gap: 14px;
+      justify-content: space-between;
+    }
+
+    .quiz-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: 2px solid rgba(139, 92, 246, 0.45);
+      border-radius: 20px;
+      padding: 11px 22px;
+      box-shadow: var(--border-glow);
+    }
+
+    body.boss-active .quiz-header-bar {
+      border-color: var(--neon-red);
+      background: rgba(40, 10, 18, 0.92);
+      box-shadow: var(--red-glow);
+    }
+
+    .round-badge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .round-pill {
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .round-1 { background: rgba(34, 197, 94, 0.2); border: 1.5px solid var(--correct-green); color: #86efac; }
+    .round-2 { background: rgba(255, 212, 59, 0.2); border: 1.5px solid var(--highlight-yellow); color: var(--highlight-yellow); }
+    .round-3 {
+      background: var(--neon-red);
+      border: 2px solid var(--highlight-yellow);
+      color: #fff;
+      box-shadow: 0 0 20px var(--neon-red);
+      animation: glitchText 1.2s infinite;
+    }
+
+    @keyframes glitchText {
+      0%, 100% { transform: skewX(0deg); }
+      20% { transform: skewX(-8deg) translateX(2px); }
+      40% { transform: skewX(8deg) translateX(-2px); }
+      60% { transform: skewX(0deg); }
+    }
+
+    .question-progress-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text-white);
+    }
+
+    .timer-widget {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(16, 16, 20, 0.85);
+      border: 2px solid var(--electric-purple);
+      padding: 5px 14px;
+      border-radius: 16px;
+    }
+
+    .timer-widget.urgent {
+      border-color: var(--neon-red);
+      background: rgba(255, 49, 88, 0.2);
+      animation: shakeHard 0.4s infinite;
+    }
+
+    .timer-display {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--highlight-yellow);
+      min-width: 54px;
+      text-align: center;
+    }
+
+    .timer-widget.urgent .timer-display {
+      color: var(--neon-red);
+    }
+
+    .quiz-main-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 22px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .question-left-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border: 2px solid rgba(139, 92, 246, 0.5);
+      border-radius: 24px;
+      padding: 20px 26px;
+      box-shadow: var(--border-glow);
+      position: relative;
+    }
+
+    body.boss-active .question-card {
+      border-color: var(--neon-red);
+      box-shadow: var(--red-glow);
+    }
+
+    .question-text {
+      font-size: clamp(1.25rem, 1.85vw, 1.75rem);
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--text-white);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .option-btn {
+      background: rgba(28, 28, 42, 0.92);
+      border: 2.5px solid rgba(139, 92, 246, 0.4);
+      border-radius: 18px;
+      padding: 14px 18px;
+      color: var(--text-white);
+      font-family: inherit;
+      font-size: clamp(1rem, 1.35vw, 1.25rem);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-3px);
+      border-color: var(--highlight-yellow);
+      background: rgba(139, 92, 246, 0.22);
+      box-shadow: 0 8px 22px rgba(139, 92, 246, 0.35);
+    }
+
+    .option-letter {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(139, 92, 246, 0.25);
+      border: 2px solid var(--electric-purple);
+      color: var(--highlight-yellow);
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn.selected-pending {
+      background: rgba(139, 92, 246, 0.34);
+      border-color: var(--highlight-yellow);
+      box-shadow: var(--yellow-glow);
+      transform: scale(1.015);
+    }
+
+    .option-btn.selected-pending .option-letter {
+      background: var(--highlight-yellow);
+      color: #101014;
+      border-color: #fff;
+    }
+
+    .option-btn.selected-pending::after {
+      content: "ĐÃ CHỌN";
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      background: var(--highlight-yellow);
+      color: #101014;
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .option-btn.revealed-correct {
+      background: rgba(34, 197, 94, 0.28) !important;
+      border-color: var(--correct-green) !important;
+      box-shadow: var(--green-glow) !important;
+      color: #fff !important;
+      transform: scale(1.02);
+    }
+
+    .option-btn.revealed-correct .option-letter {
+      background: var(--correct-green);
+      color: #052e16;
+      border-color: #bbf7d0;
+    }
+
+    .option-btn.revealed-correct::after {
+      content: "✓ ĐÁP ÁN ĐÚNG";
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      background: var(--correct-green);
+      color: #052e16;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .option-btn.revealed-wrong {
+      background: rgba(239, 68, 68, 0.28) !important;
+      border-color: var(--wrong-red) !important;
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.55) !important;
+      animation: shakeWrong 0.45s ease;
+    }
+
+    .option-btn.revealed-wrong .option-letter {
+      background: var(--wrong-red);
+      color: #fff;
+      border-color: #fecaca;
+    }
+
+    .option-btn.revealed-wrong::after {
+      content: "✗ SAI RỒI!";
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      background: var(--wrong-red);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.48;
+    }
+
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .quiz-footer-bar {
+      background: var(--bg-card);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 78px;
+    }
+
+    .feedback-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .feedback-main-msg {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(1.05rem, 1.45vw, 1.35rem);
+      font-weight: 800;
+      color: var(--highlight-yellow);
+    }
+
+    .feedback-sub-msg {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #e4e4e7;
+      line-height: 1.35;
+    }
+
+    .host-action-buttons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .btn-reveal {
+      background: linear-gradient(135deg, var(--highlight-yellow), #f59e0b);
+      color: #101014;
+      border: 2px solid #fef08a;
+      padding: 13px 24px;
+      border-radius: 14px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: var(--yellow-glow);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-reveal:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 0 30px rgba(255, 212, 59, 0.9);
+    }
+
+    .btn-reveal:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-next-q {
+      background: linear-gradient(135deg, var(--correct-green), #16a34a);
+      color: #052e16;
+      border: 2px solid #bbf7d0;
+      padding: 13px 24px;
+      border-radius: 14px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: var(--green-glow);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-next-q:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .btn-next-q:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .question-right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .meme-status-tag {
+      background: rgba(139, 92, 246, 0.2);
+      border: 1.5px solid var(--electric-purple);
+      border-radius: 14px;
+      padding: 9px 14px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--highlight-yellow);
+    }
+
+    /* =====================================================
+       SLIDE 13: SUMMARY & HALL OF FAME
+       ===================================================== */
+    .summary-container {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      gap: 14px;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: 2px solid rgba(34, 197, 94, 0.55);
+      border-radius: 28px;
+      padding: 22px 32px;
+      box-shadow: 0 0 35px rgba(34, 197, 94, 0.25);
+      overflow-y: auto;
+    }
+
+    .summary-top-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 12px;
+    }
+
+    .summary-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(1.7rem, 2.8vw, 2.45rem);
+      font-weight: 800;
+      color: var(--highlight-yellow);
+      text-shadow: 0 0 20px rgba(255, 212, 59, 0.55);
+    }
+
+    .summary-grid-content {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      flex: 1;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .knowledge-card {
+      background: rgba(16, 16, 20, 0.78);
+      border: 1.5px solid rgba(139, 92, 246, 0.45);
+      border-radius: 20px;
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .section-subtitle {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--highlight-yellow);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .csdl-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: clamp(0.88rem, 1.08vw, 1rem);
+    }
+
+    .csdl-table th {
+      background: rgba(139, 92, 246, 0.28);
+      color: var(--highlight-yellow);
+      text-align: left;
+      padding: 8px 12px;
+      font-family: 'Chakra Petch', sans-serif;
+      text-transform: uppercase;
+      border-bottom: 2px solid var(--electric-purple);
+    }
+
+    .csdl-table td {
+      padding: 7px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      color: #f4f4f5;
+      font-weight: 600;
+    }
+
+    .csdl-table tr:hover td {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .csdl-table td.concept-col {
+      color: #86efac;
+      font-weight: 800;
+      width: 38%;
+    }
+
+    .hall-of-fame-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .victory-cat-banner {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 14px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.18), rgba(139, 92, 246, 0.22));
+      border: 2px solid var(--correct-green);
+      border-radius: 18px;
+      padding: 11px 14px;
+    }
+
+    .victory-cat-thumb {
+      width: 130px;
+      height: 100px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 2px solid var(--highlight-yellow);
+    }
+
+    .hof-box {
+      background: rgba(16, 16, 20, 0.8);
+      border: 1.5px solid rgba(255, 212, 59, 0.45);
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .hof-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 7px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hof-label {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--highlight-yellow);
+      min-width: 210px;
+    }
+
+    .hof-input {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      user-select: text;
+    }
+
+    .hof-input:focus {
+      outline: none;
+      border-color: var(--highlight-yellow);
+      box-shadow: 0 0 10px rgba(255, 212, 59, 0.4);
+    }
+
+    .summary-footer-btns {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 6px;
+    }
+
+    /* =====================================================
+       JUMPSCARE OVERLAY
+       ===================================================== */
+    #jumpscareOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle, rgba(255, 49, 88, 0.92) 0%, #09090d 85%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    #jumpscareOverlay.active {
+      display: flex;
+      animation: jumpscareFlash 0.12s infinite alternate;
+    }
+
+    @keyframes jumpscareFlash {
+      0% { background: radial-gradient(circle, rgba(255, 49, 88, 0.95) 0%, #09090d 80%); }
+      100% { background: radial-gradient(circle, rgba(139, 92, 246, 0.9) 0%, #2a040c 80%); }
+    }
+
+    .jumpscare-cat-wrap {
+      position: relative;
+      width: min(760px, 85vw);
+      height: min(560px, 72vh);
+      border-radius: 28px;
+      overflow: hidden;
+      border: 6px solid var(--highlight-yellow);
+      box-shadow: 0 0 80px var(--neon-red);
+      animation: jumpscareZoom 0.55s cubic-bezier(0.18, 1.4, 0.4, 1) forwards;
+    }
+
+    @keyframes jumpscareZoom {
+      0% { transform: scale(0.15) rotate(-14deg); }
+      45% { transform: scale(1.12) rotate(5deg); }
+      65% { transform: scale(0.96) rotate(-4deg); }
+      85% { transform: scale(1.05) rotate(2deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .jumpscare-cat-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.25) saturate(1.3);
+    }
+
+    .jumpscare-caption {
+      margin-top: 18px;
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: clamp(2rem, 4.2vw, 3.5rem);
+      color: var(--highlight-yellow);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-align: center;
+      text-shadow: 4px 4px 0 #000, -4px -4px 0 var(--neon-red);
+      animation: shakeHard 0.2s infinite;
+    }
+
+    @keyframes shakeHard {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-8px, 5px); }
+      50% { transform: translate(8px, -5px); }
+      75% { transform: translate(-6px, -4px); }
+    }
+
+    /* =====================================================
+       MODALS: MEDIA MANAGER, REVIEW ANSWERS & FINALE
+       ===================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(10, 10, 15, 0.88);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card-solid);
+      border: 2px solid var(--electric-purple);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 1120px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 40px rgba(139, 92, 246, 0.5);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-body {
+      padding: 20px 24px;
+      overflow-y: auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .review-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 5px solid var(--correct-green);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+
+    .review-item.was-wrong {
+      border-left-color: var(--wrong-red);
+    }
+
+    /* Media Manager Cards */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .media-slot-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid rgba(139, 92, 246, 0.45);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .media-slot-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--highlight-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .media-status-badge {
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+      border: 1px solid var(--correct-green);
+    }
+
+    .media-status-badge.empty {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .media-btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .media-preview-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-top: 4px;
+      min-height: 46px;
+      align-items: center;
+    }
+
+    .media-thumb-mini {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1.5px solid var(--highlight-yellow);
+      flex-shrink: 0;
+    }
+
+    .audio-chip {
+      background: rgba(139, 92, 246, 0.25);
+      border: 1px solid var(--electric-purple);
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      color: #fff;
+    }
+
+    .storage-bar-wrap {
+      background: rgba(255, 212, 59, 0.12);
+      border: 1px solid rgba(255, 212, 59, 0.35);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      color: #f4f4f5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-height: 800px) {
+      .stage-container { padding: 10px 20px; }
+      .intro-grid, .rules-grid, .summary-container { padding: 18px 26px; }
+      .question-card { padding: 15px 20px; }
+      .option-btn { padding: 11px 14px; }
+      .quiz-footer-bar { padding: 10px 16px; min-height: 68px; }
+      .csdl-table td, .csdl-table th { padding: 5px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="bgCanvas"></canvas>
+  <div class="bg-grid-overlay"></div>
+  <div class="boss-mode-bg"></div>
+  <div class="boss-hazard-bar top"></div>
+  <div class="boss-hazard-bar bottom"></div>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Hidden File / Folder Inputs for Persistent Media Storage -->
+  <input type="file" id="inputRightMedia" accept="image/*,audio/*" multiple style="display:none" />
+  <input type="file" id="inputRightFolder" webkitdirectory directory multiple style="display:none" />
+
+  <input type="file" id="inputWrongMedia" accept="image/*,audio/*" multiple style="display:none" />
+  <input type="file" id="inputWrongFolder" webkitdirectory directory multiple style="display:none" />
+
+  <input type="file" id="inputJumpMedia" accept="image/*,audio/*" multiple style="display:none" />
+  <input type="file" id="inputJumpFolder" webkitdirectory directory multiple style="display:none" />
+
+  <!-- =====================================================
+       TOP PERSISTENT BAR
+       ===================================================== -->
+  <header class="top-bar">
+    <div class="brand-mini" onclick="goHomeConfirm()" title="Về màn hình chính">
+      <span class="badge-cat">🧬 SINH HỌC 11</span>
+      <span>BÀI 13: BÀI TIẾT & NỘI MÔI</span>
+    </div>
+
+    <!-- 10-Question Progress Bar -->
+    <div class="progress-track" id="progressTrack"></div>
+
+    <!-- Right Controls -->
+    <div class="controls-group">
+      <div class="stat-pill" title="Số câu trả lời đúng">
+        <span>🏆 ĐÚNG:</span>
+        <span id="scoreCounter">0/10</span>
+      </div>
+
+      <button class="ctrl-btn media-btn" onclick="openMediaManagerModal()" title="Tải thư mục ảnh & âm thanh khi Đúng / Sai / Jumpscare (Tự động lưu vĩnh viễn)">
+        📁 Kho Ảnh/Âm Thanh
+      </button>
+
+      <button class="ctrl-btn active-toggle" id="btnToggleTimer" onclick="toggleTimerSetting()" title="Bật/Tắt đồng hồ đếm ngược 20 giây (Phím T)">
+        ⏱️ 20s: BẬT
+      </button>
+
+      <button class="ctrl-btn active-toggle" id="btnToggleJumpscare" onclick="toggleJumpscareSetting()" title="Bật/Tắt hiệu ứng hù giật mình">
+        👻 HÙ: BẬT
+      </button>
+
+      <div class="volume-wrap">
+        <button class="ctrl-btn active-toggle" id="btnToggleSound" onclick="toggleSoundSetting()" style="padding: 4px 8px; border:none;">
+          🔊
+        </button>
+        <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="80" oninput="changeVolume(this.value)" title="Điều chỉnh âm lượng" />
+      </div>
+
+      <button class="ctrl-btn" onclick="toggleFullScreen()" title="Toàn màn hình (F11)">
+        ⛶ F11
+      </button>
+    </div>
+  </header>
+
+  <!-- =====================================================
+       MAIN STAGE
+       ===================================================== -->
+  <main class="stage-container" id="stageContainer">
+
+    <!-- ================= SLIDE 1: MÀN CHÀO SÂN ================= -->
+    <section class="screen active" id="screenIntro">
+      <div class="intro-grid">
+        <div>
+          <div class="intro-badge">
+            <span>🧬 MINI GAME SINH HỌC 11 – BÀI 13</span>
+          </div>
+          <h1 class="main-title">BÀI TIẾT & CÂN BẰNG NỘI MÔI</h1>
+          <div class="sub-title">
+            <span>⚡ CẨN THẬN MÈO HÙ!</span>
+          </div>
+          <div class="info-banner">
+            <span style="font-size: 1.8rem;">😼</span>
+            <span>"10 câu hỏi – 3 vòng đấu – 1 con Boss Thận & Nội Môi cuối cùng!"</span>
+          </div>
+          <p style="color: var(--text-muted); font-size: 1.02rem; margin-bottom: 22px; line-height: 1.5;">
+            Kiểm tra toàn diện kiến thức <strong>Cơ quan bài tiết, Cấu tạo Nephron, Lọc – Tái hấp thu, Chỉ số nội môi, Thận – Gan – Phổi & Đọc xét nghiệm máu</strong>. Hỗ trợ tải thư mục ảnh/âm thanh riêng và <strong>tự động lưu vĩnh viễn</strong> ngay cả khi tắt trình duyệt!
+          </p>
+          <div class="cta-row">
+            <button class="btn-primary-giant" onclick="goToRulesSlide()">
+              <span>🎮 BẮT ĐẦU CHƠI</span>
+            </button>
+            <button class="btn-secondary-neon" onclick="openMediaManagerModal()">
+              <span>📁 Cài Ảnh & Âm Thanh</span>
+            </button>
+            <button class="btn-secondary-neon" onclick="testAudioAndSpook()">
+              <span>👻 Thử Hù</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="meme-showcase-card" id="introMemeCard">
+          <span class="meme-badge-corner">📸 REAL CAT MEME #01</span>
+          <div class="meme-impact-top">ÔN BÀI 13 SINH HỌC 11 CHƯA?</div>
+          <img 
+            id="introCatImg"
+            class="real-cat-photo" 
+            src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=1000&q=85" 
+            alt="Cool Cat"
+            onerror="handleImgError(this, 'cool')"
+          />
+          <div class="meme-impact-bottom">MÈO KIỂM TRA NỘI MÔI ĐÂY! 😎</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 2: THỂ LỆ VÀ CẢNH BÁO ================= -->
+    <section class="screen" id="screenRules">
+      <div class="rules-grid">
+        <div style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <h2 class="rules-header">📜 LUẬT CHƠI – CÂN BẰNG NỘI MÔI</h2>
+            <ul class="rules-list">
+              <li><span class="rule-num">1</span> Gồm <strong>10 câu hỏi trắc nghiệm</strong> bám sát trọn vẹn nội dung Bài 13 SGK Sinh học 11.</li>
+              <li><span class="rule-num">2</span> Chia làm <strong>3 vòng đấu</strong>: Vòng 1 Khởi động (Câu 1–3), Vòng 2 Căng não (Câu 4–7), Vòng 3 Boss Cuối (Câu 8–10).</li>
+              <li><span class="rule-num">3</span> Chọn đáp án <strong>A, B, C, D</strong> và bấm <strong>Xác nhận / Mở đáp án</strong> để nghe phán quyết.</li>
+              <li><span class="rule-num">4</span> Trả lời đúng hiện ảnh/âm thanh ăn mừng 200 IQ; trả lời sai hoặc gặp Boss sẽ kích hoạt <strong>Jumpscare Mèo Hù</strong>!</li>
+              <li><span class="rule-num">5</span> Bấm nút <strong>📁 Kho Ảnh/Âm Thanh</strong> trên thanh menu để tải cả thư mục ảnh/nhạc của bạn – <strong>tự động lưu trong trình duyệt, tắt file mở lại vẫn còn nguyên!</strong></li>
+            </ul>
+
+            <div class="warning-box-neon">
+              ⚠️ CẢNH BÁO: HÃY GIỮ ÁP SUẤT THẨM THẤU & NHỊP TIM ỔN ĐỊNH! ĐỪNG ĐỂ MÈO BẮT QUẢ TANG CHỌN SAI NHÉ!
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <button class="btn-primary-giant" onclick="startQuizFromRules()">
+              <span>🔥 TÔI ĐÃ SẴN SÀNG!</span>
+            </button>
+            <button class="btn-secondary-neon" onclick="showScreen('screenIntro')">
+              <span>⬅ Quay lại</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="meme-showcase-card">
+          <span class="meme-badge-corner">😳 CẢNH GIÁC CAO ĐỘ</span>
+          <div class="meme-impact-top">NHẦM CHỈ SỐ NỘI MÔI LÀ...</div>
+          <img 
+            id="rulesCatImg"
+            class="real-cat-photo" 
+            src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=1000&q=85" 
+            alt="Wide-Eyed Shocked Cat"
+            onerror="handleImgError(this, 'shock')"
+          />
+          <div class="meme-impact-bottom">MÈO HÙ GIẬT MÌNH ĐẤY! 👀</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDES 3 TO 12: 10 CÂU HỎI ================= -->
+    <section class="screen" id="screenQuiz">
+      <div class="quiz-layout">
+        
+        <div class="quiz-header-bar">
+          <div class="round-badge-wrap">
+            <span class="round-pill round-1" id="roundPill">🟢 VÒNG 1: KHỞI ĐỘNG</span>
+            <span class="question-progress-title" id="questionCounterTitle">CÂU HỎI 1 / 10</span>
+          </div>
+
+          <div class="timer-widget" id="timerWidget">
+            <span style="font-size:1.25rem;">⏱️</span>
+            <span class="timer-display" id="timerText">20s</span>
+            <button class="ctrl-btn" onclick="resetQuestionTimer()" title="Đặt lại 20 giây" style="padding: 4px 8px;">🔄</button>
+          </div>
+        </div>
+
+        <div class="quiz-main-grid">
+          <div class="question-left-col">
+            <div class="question-card">
+              <div class="question-text" id="questionText">
+                Nội dung câu hỏi sẽ hiển thị tại đây...
+              </div>
+            </div>
+
+            <div class="options-grid" id="optionsGrid">
+              <button class="option-btn" id="optBtnA" onclick="selectOption('A')">
+                <span class="option-letter">A</span>
+                <span class="option-content" id="optTextA">Đáp án A</span>
+              </button>
+              <button class="option-btn" id="optBtnB" onclick="selectOption('B')">
+                <span class="option-letter">B</span>
+                <span class="option-content" id="optTextB">Đáp án B</span>
+              </button>
+              <button class="option-btn" id="optBtnC" onclick="selectOption('C')">
+                <span class="option-letter">C</span>
+                <span class="option-content" id="optTextC">Đáp án C</span>
+              </button>
+              <button class="option-btn" id="optBtnD" onclick="selectOption('D')">
+                <span class="option-letter">D</span>
+                <span class="option-content" id="optTextD">Đáp án D</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="question-right-col">
+            <div class="meme-status-tag" id="memeStatusTag">
+              😼 MÈO ĐANG CHỜ CÂU TRẢ LỜI CỦA BẠN...
+            </div>
+
+            <div class="meme-showcase-card" id="quizMemeCard" style="flex:1; min-height: 250px;">
+              <span class="meme-badge-corner" id="quizMemeCorner">📸 REAL CAT MEME</span>
+              <div class="meme-impact-top" id="quizMemeTop">SUY NGHĨ KỸ NHÉ...</div>
+              <div class="meme-fx-layer" id="quizMemeFxLayer"></div>
+              <img 
+                id="quizCatImg"
+                class="real-cat-photo" 
+                src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1000&q=85" 
+                alt="Photorealistic Cat Meme"
+                onerror="handleImgError(this, 'stare')"
+              />
+              <div class="meme-impact-bottom" id="quizMemeBottom">CHỌN A, B, C HAY D?</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-footer-bar">
+          <div class="feedback-box">
+            <div class="feedback-main-msg" id="feedbackMainMsg">
+              👉 Bước 1: Chọn một đáp án A, B, C hoặc D.
+            </div>
+            <div class="feedback-sub-msg" id="feedbackSubMsg">
+              Bước 2: Nhấn "XÁC NHẬN / MỞ ĐÁP ÁN" (hoặc phím Enter) để công bố kết quả và giải thích!
+            </div>
+          </div>
+
+          <div class="host-action-buttons">
+            <button class="btn-reveal" id="btnRevealAnswer" onclick="revealCurrentAnswer()" disabled>
+              <span>🔓 XÁC NHẬN / MỞ ĐÁP ÁN</span>
+            </button>
+            <button class="btn-next-q" id="btnNextQuestion" onclick="nextQuestion()" disabled>
+              <span id="btnNextText">CÂU TIẾP THEO ➔</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 13: MÀN HÌNH TỔNG KẾT ================= -->
+    <section class="screen" id="screenSummary">
+      <div class="summary-container">
+        <div class="summary-top-banner">
+          <div>
+            <h2 class="summary-title">🏆 YOU SURVIVED HOMEOSTASIS!</h2>
+            <p style="color:#d4d4d8; font-weight:700; font-size:1.02rem;">
+              Chúc mừng bạn đã hoàn thành 10 thử thách Bài 13: Bài tiết và Cân bằng nội môi!
+            </p>
+          </div>
+          <div class="stat-pill" style="font-size: 1.2rem; padding: 10px 18px;">
+            <span>🎯 TỔNG KẾT ĐẠT:</span>
+            <span id="finalScoreText">10 / 10 CÂU ĐÚNG</span>
+          </div>
+        </div>
+
+        <div class="summary-grid-content">
+          <div class="knowledge-card">
+            <div class="section-subtitle">
+              <span>📚 BẢNG TỔNG KẾT KIẾN THỨC BÀI 13</span>
+            </div>
+            <table class="csdl-table">
+              <thead>
+                <tr>
+                  <th>Nội dung trọng tâm</th>
+                  <th>Ghi nhớ chuẩn SGK</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="concept-col">1. Cơ quan bài tiết</td>
+                  <td>Phổi (CO₂), Thận (nước tiểu), Da (mồ hôi), Tiêu hóa (Bilirubin)</td>
+                </tr>
+                <tr>
+                  <td class="concept-col">2. Cấu tạo & Lọc thận</td>
+                  <td>~1 triệu nephron/thận; 180 L dịch lọc → 1,5–2 L nước tiểu chính thức</td>
+                </tr>
+                <tr>
+                  <td class="concept-col">3. Chỉ số nội môi chuẩn</td>
+                  <td>ASTT ~300 mOsm/L; pH máu ~7,35; Glucose 3,9–6,4 mmol/L</td>
+                </tr>
+                <tr>
+                  <td class="concept-col">4. Điều hòa nội môi</td>
+                  <td>Tiếp nhận kích thích → Điều khiển → Thực hiện (liên hệ ngược)</td>
+                </tr>
+                <tr>
+                  <td class="concept-col">5. Thận – Gan – Phổi</td>
+                  <td>Thận (muối/nước, H⁺/HCO₃⁻), Gan (insulin/glucagon), Phổi (thải CO₂)</td>
+                </tr>
+                <tr>
+                  <td class="concept-col">6. Bảo vệ thận</td>
+                  <td>Uống đủ nước, ăn nhạt hợp lí, hạn chế rượu bia, không lạm dụng thuốc</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="hall-of-fame-col">
+            <div class="victory-cat-banner">
+              <img 
+                id="summaryCatImg"
+                class="victory-cat-thumb" 
+                src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=600&q=85" 
+                alt="Victory Cat"
+                onerror="handleImgError(this, 'cool')"
+              />
+              <div>
+                <div style="font-family:'Chakra Petch',sans-serif; font-weight:800; font-size:1.22rem; color:var(--correct-green); margin-bottom:4px;">
+                  🎉 BOSS NỘI MÔI ĐÃ BỊ HẠ GỤC!
+                </div>
+                <p style="font-size:0.92rem; color:#e4e4e7; line-height:1.4;">
+                  "Chỉ số kiến thức Sinh học 11 của bạn đạt chuẩn <strong>200 IQ</strong>! Mèo xin ngả mũ kính phục!"
+                </p>
+              </div>
+            </div>
+
+            <div class="hof-box">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <div class="section-subtitle" style="margin-bottom:0;">
+                  <span>👑 BẢNG VINH DANH (TỰ ĐỘNG LƯU)</span>
+                </div>
+                <button class="ctrl-btn active-toggle" onclick="celebrateHallOfFame()">
+                  🎊 Bắn Pháo Hoa!
+                </button>
+              </div>
+
+              <div class="hof-item">
+                <span class="hof-label">🥇 Trả lời đúng nhiều nhất:</span>
+                <input type="text" id="hofInput1" class="hof-input" placeholder="Nhập tên học sinh xuất sắc..." oninput="saveHallOfFame()" />
+              </div>
+              <div class="hof-item">
+                <span class="hof-label">⚡ Phản xạ nhanh nhất:</span>
+                <input type="text" id="hofInput2" class="hof-input" placeholder="Nhập tên 'tay nhanh hơn não'..." oninput="saveHallOfFame()" />
+              </div>
+              <div class="hof-item">
+                <span class="hof-label">🗡️ Người hạ gục Boss cuối:</span>
+                <input type="text" id="hofInput3" class="hof-input" placeholder="Nhập tên dũng sĩ diệt Boss..." oninput="saveHallOfFame()" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-footer-btns">
+          <div style="display:flex; gap:12px;">
+            <button class="btn-primary-giant" style="padding: 12px 24px; font-size:1.1rem;" onclick="restartGame()">
+              <span>🔄 CHƠI LẠI TỪ ĐẦU</span>
+            </button>
+            <button class="btn-secondary-neon" style="padding: 12px 22px;" onclick="openReviewModal()">
+              <span>📋 XEM LẠI ĐÁP ÁN & GIẢI THÍCH (10 CÂU)</span>
+            </button>
+          </div>
+
+          <button class="btn-reveal" style="padding: 12px 24px;" onclick="openFinaleModal()">
+            <span>🎬 KẾT THÚC</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       JUMPSCARE OVERLAY
+       ===================================================== -->
+  <div id="jumpscareOverlay">
+    <div class="jumpscare-cat-wrap">
+      <img 
+        id="jumpscareImg"
+        src="https://images.unsplash.com/photo-1561948955-570b270e7c36?auto=format&fit=crop&w=1000&q=85" 
+        alt="Startled Cat Jumpscare"
+        onerror="handleImgError(this, 'boss')"
+      />
+    </div>
+    <div class="jumpscare-caption" id="jumpscareCaption">
+      🙀 ĐÁNG SỢ THẬT! BỊ MÈO BẮT QUẢ TANG NHÉ!
+    </div>
+  </div>
+
+  <!-- =====================================================
+       MODAL 1: QUẢN LÝ KHO ẢNH & ÂM THANH TÙY CHỈNH (LƯU VĨNH VIỄN INDEXEDDB)
+       ===================================================== -->
+  <div class="modal-backdrop" id="mediaManagerModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="font-family:'Chakra Petch',sans-serif; font-size:1.4rem; color:var(--highlight-yellow);">
+          📁 KHO ẢNH & ÂM THANH TÙY CHỈNH (TỰ ĐỘNG LƯU KHI TẮT FILE)
+        </h3>
+        <button class="ctrl-btn off-toggle" onclick="closeMediaManagerModal()">✖ Đóng</button>
+      </div>
+      <div class="modal-body">
+        <div class="storage-bar-wrap">
+          <div>
+            <strong>💾 Bộ nhớ cục bộ (IndexedDB):</strong> Tất cả thư mục ảnh & file âm thanh bạn tải lên sẽ được lưu trực tiếp trong trình duyệt. <strong>Khi tắt tab hoặc mở lại file HTML này lần sau, dữ liệu vẫn còn nguyên 100%!</strong> (Nếu tải nhiều file trong 1 mục, game sẽ phát ngẫu nhiên mỗi lần trả lời).
+          </div>
+          <div style="display:flex; gap:8px;">
+            <span id="storageQuotaLabel" style="font-weight:800; color:var(--correct-green);">Đang kiểm tra bộ nhớ...</span>
+            <button class="ctrl-btn off-toggle" onclick="clearAllStoredMedia()">🗑️ Xóa toàn bộ dữ liệu đã lưu</button>
+          </div>
+        </div>
+
+        <div class="media-grid">
+          <!-- SLOT 1: KHI TRẢ LỜI ĐÚNG -->
+          <div class="media-slot-card">
+            <div class="media-slot-title">
+              <span>✅ 1. Khi Trả Lời ĐÚNG</span>
+              <span class="media-status-badge empty" id="statusRight">Mặc định</span>
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-muted);">
+              Chọn cả thư mục hoặc nhiều file ảnh (.jpg, .png, .gif, .webp) và âm thanh (.mp3, .wav, .ogg) ăn mừng.
+            </p>
+            <div class="media-btn-row">
+              <button class="ctrl-btn active-toggle" onclick="document.getElementById('inputRightFolder').click()">📂 Tải Thư Mục</button>
+              <button class="ctrl-btn" onclick="document.getElementById('inputRightMedia').click()">➕ Chọn Nhiều File</button>
+              <button class="ctrl-btn" onclick="previewCategoryMedia('right')">▶ Nghe/Xem thử</button>
+              <button class="ctrl-btn off-toggle" onclick="clearCategoryMedia('right')">✖ Xóa</button>
+            </div>
+            <div class="media-preview-strip" id="previewRight">
+              <span style="font-size:0.8rem; color:var(--text-muted);">Chưa có file tùy chỉnh (đang dùng mèo mặc định)</span>
+            </div>
+          </div>
+
+          <!-- SLOT 2: KHI TRẢ LỜI SAI -->
+          <div class="media-slot-card">
+            <div class="media-slot-title">
+              <span>❌ 2. Khi Trả Lời SAI</span>
+              <span class="media-status-badge empty" id="statusWrong">Mặc định</span>
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-muted);">
+              Chọn thư mục ảnh meme trêu chọc và âm thanh hài hước (Bruh, Oh no, tiếng mèo khóc...) khi chọn sai.
+            </p>
+            <div class="media-btn-row">
+              <button class="ctrl-btn active-toggle" onclick="document.getElementById('inputWrongFolder').click()">📂 Tải Thư Mục</button>
+              <button class="ctrl-btn" onclick="document.getElementById('inputWrongMedia').click()">➕ Chọn Nhiều File</button>
+              <button class="ctrl-btn" onclick="previewCategoryMedia('wrong')">▶ Nghe/Xem thử</button>
+              <button class="ctrl-btn off-toggle" onclick="clearCategoryMedia('wrong')">✖ Xóa</button>
+            </div>
+            <div class="media-preview-strip" id="previewWrong">
+              <span style="font-size:0.8rem; color:var(--text-muted);">Chưa có file tùy chỉnh (đang dùng mèo mặc định)</span>
+            </div>
+          </div>
+
+          <!-- SLOT 3: JUMPSCARE (ÂM THANH & ẢNH HÙ) -->
+          <div class="media-slot-card">
+            <div class="media-slot-title">
+              <span>👻 3. Âm Thanh & Ảnh JUMPSCARE</span>
+              <span class="media-status-badge empty" id="statusJumpscare">Mặc định</span>
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-muted);">
+              Chọn thư mục ảnh hù giật mình và âm thanh Jumpscare (tiếng hét, còi, mèo gào...) khi gặp câu bẫy hoặc Boss!
+            </p>
+            <div class="media-btn-row">
+              <button class="ctrl-btn active-toggle" onclick="document.getElementById('inputJumpFolder').click()">📂 Tải Thư Mục</button>
+              <button class="ctrl-btn" onclick="document.getElementById('inputJumpMedia').click()">➕ Chọn Nhiều File</button>
+              <button class="ctrl-btn" onclick="previewCategoryMedia('jumpscare')">▶ Test Jumpscare</button>
+              <button class="ctrl-btn off-toggle" onclick="clearCategoryMedia('jumpscare')">✖ Xóa</button>
+            </div>
+            <div class="media-preview-strip" id="previewJumpscare">
+              <span style="font-size:0.8rem; color:var(--text-muted);">Chưa có file tùy chỉnh (đang dùng mèo & âm mặc định)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       MODAL 2: XEM LẠI ĐÁP ÁN 10 CÂU
+       ===================================================== -->
+  <div class="modal-backdrop" id="reviewModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="font-family:'Chakra Petch',sans-serif; font-size:1.45rem; color:var(--highlight-yellow);">
+          📋 CHI TIẾT ĐÁP ÁN & GIẢI THÍCH 10 CÂU HỎI BÀI 13
+        </h3>
+        <button class="ctrl-btn off-toggle" onclick="closeReviewModal()">✖ Đóng</button>
+      </div>
+      <div class="modal-body" id="reviewModalBody"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       MODAL 3: KẾT THÚC BÀI THUYẾT TRÌNH
+       ===================================================== -->
+  <div class="modal-backdrop" id="finaleModal">
+    <div class="modal-card" style="max-width: 760px; text-align:center; padding: 36px;">
+      <div style="width: 240px; height: 200px; margin: 0 auto 20px; border-radius: 22px; overflow:hidden; border: 3px solid var(--highlight-yellow); box-shadow: var(--yellow-glow);">
+        <img 
+          src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=85" 
+          alt="Thank You Real Cat"
+          style="width:100%; height:100%; object-fit:cover;"
+          onerror="handleImgError(this, 'stare')"
+        />
+      </div>
+      <h2 style="font-family:'Chakra Petch',sans-serif; font-size:2.3rem; color:var(--highlight-yellow); margin-bottom:10px;">
+        🐱 CẢM ƠN THẦY CÔ & CÁC BẠN ĐÃ THAM GIA!
+      </h2>
+      <p style="font-size:1.15rem; color:#e4e4e7; margin-bottom:26px; line-height:1.5;">
+        Chúc cả lớp luôn nhớ bài <strong>Bài 13: Bài tiết và cân bằng nội môi</strong> thật chắc, uống đủ nước và bảo vệ thận thật khỏe mạnh nhé! 😹
+      </p>
+      <div style="display:flex; justify-content:center; gap:16px;">
+        <button class="btn-primary-giant" style="padding: 14px 28px; font-size:1.1rem;" onclick="closeFinaleModal(); restartGame();">
+          🔄 Chơi Lại Lần Nữa
+        </button>
+        <button class="btn-secondary-neon" onclick="closeFinaleModal()">
+          ⬅ Quay Lại Bảng Tổng Kết
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       JAVASCRIPT ENGINE: INDEXEDDB PERSISTENCE, AUDIO, QUIZ
+       ===================================================== -->
+  <script>
+    /**************************************************************
+     * 1. PERSISTENT STORAGE ENGINE (INDEXEDDB + LOCALSTORAGE)
+     * Tự động lưu trữ toàn bộ ảnh & âm thanh người dùng tải lên
+     * (kể cả khi tải nguyên thư mục) -> tắt file mở lại vẫn còn!
+     **************************************************************/
+    const DB_NAME = "MeoMemeSinhHoc11_DB";
+    const DB_VERSION = 1;
+    const STORE_NAME = "customMediaStore";
+    const SETTINGS_KEY = "MeoMemeSinhHoc11_Settings_v1";
+
+    // Runtime cache of Object URLs created from IndexedDB Blobs
+    const customMediaPool = {
+      right: { images: [], audios: [] },
+      wrong: { images: [], audios: [] },
+      jumpscare: { images: [], audios: [] }
+    };
+
+    let activeAudioElements = [];
+
+    function stopAllCustomAudios() {
+      activeAudioElements.forEach(a => {
+        try {
+          a.pause();
+          a.currentTime = 0;
+        } catch (e) {}
+      });
+      activeAudioElements = [];
+    }
+
+    function openMediaDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            const store = db.createObjectStore(STORE_NAME, { keyPath: "id", autoIncrement: true });
+            store.createIndex("category", "category", { unique: false });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveFilesToCategory(category, fileList) {
+      if (!fileList || fileList.length === 0) return;
+      const validFiles = Array.from(fileList).filter(
+        f => f.type.startsWith("image/") || f.type.startsWith("audio/")
+      );
+      if (validFiles.length === 0) {
+        alert("Không tìm thấy file ảnh (.jpg, .png, .gif, .webp) hoặc âm thanh (.mp3, .wav, .ogg) hợp lệ!");
+        return;
+      }
+
+      const db = await openMediaDB();
+      const tx = db.transaction(STORE_NAME, "readwrite");
+      const store = tx.objectStore(STORE_NAME);
+
+      for (const file of validFiles) {
+        const mediaKind = file.type.startsWith("image/") ? "image" : "audio";
+        store.add({
+          category: category,
+          kind: mediaKind,
+          name: file.name,
+          mimeType: file.type,
+          blob: file,
+          createdAt: Date.now()
+        });
+      }
+
+      await new Promise((resolve, reject) => {
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+
+      await reloadAllCustomMediaFromDB();
+    }
+
+    async function clearCategoryMedia(category) {
+      const db = await openMediaDB();
+      const tx = db.transaction(STORE_NAME, "readwrite");
+      const store = tx.objectStore(STORE_NAME);
+      const index = store.index("category");
+      const req = index.openCursor(IDBKeyRange.only(category));
+
+      await new Promise((resolve) => {
+        req.onsuccess = (e) => {
+          const cursor = e.target.result;
+          if (cursor) {
+            cursor.delete();
+            cursor.continue();
+          } else {
+            resolve();
+          }
+        };
+      });
+
+      await reloadAllCustomMediaFromDB();
+    }
+
+    async function clearAllStoredMedia() {
+      if (!confirm("Bạn có chắc muốn xóa toàn bộ ảnh và âm thanh đã lưu trong trình duyệt không?")) return;
+      const db = await openMediaDB();
+      const tx = db.transaction(STORE_NAME, "readwrite");
+      tx.objectStore(STORE_NAME).clear();
+      await new Promise(r => { tx.oncomplete = r; });
+      await reloadAllCustomMediaFromDB();
+    }
+
+    async function reloadAllCustomMediaFromDB() {
+      // Revoke old object URLs to prevent memory leaks
+      ["right", "wrong", "jumpscare"].forEach(cat => {
+        customMediaPool[cat].images.forEach(item => URL.revokeObjectURL(item.url));
+        customMediaPool[cat].audios.forEach(item => URL.revokeObjectURL(item.url));
+        customMediaPool[cat] = { images: [], audios: [] };
+      });
+
+      try {
+        const db = await openMediaDB();
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const store = tx.objectStore(STORE_NAME);
+        const allRecords = await new Promise((resolve) => {
+          const r = store.getAll();
+          r.onsuccess = () => resolve(r.result || []);
+          r.onerror = () => resolve([]);
+        });
+
+        for (const rec of allRecords) {
+          if (!customMediaPool[rec.category]) continue;
+          const url = URL.createObjectURL(rec.blob);
+          if (rec.kind === "image") {
+            customMediaPool[rec.category].images.push({ name: rec.name, url });
+          } else if (rec.kind === "audio") {
+            customMediaPool[rec.category].audios.push({ name: rec.name, url });
+          }
+        }
+      } catch (err) {
+        console.warn("IndexedDB load warning:", err);
+      }
+
+      updateMediaManagerUI();
+      updateStorageEstimate();
+    }
+
+    async function updateStorageEstimate() {
+      const label = document.getElementById("storageQuotaLabel");
+      if (!label) return;
+      if (navigator.storage && navigator.storage.estimate) {
+        try {
+          const est = await navigator.storage.estimate();
+          const usedMB = ((est.usage || 0) / (1024 * 1024)).toFixed(2);
+          label.textContent = `Đã lưu: ${usedMB} MB (Tự động giữ khi tắt file)`;
+        } catch (e) {
+          label.textContent = "Đã kết nối bộ nhớ vĩnh viễn";
+        }
+      } else {
+        label.textContent = "Đã kích hoạt lưu trữ cục bộ";
+      }
+    }
+
+    function updateMediaManagerUI() {
+      const map = [
+        { key: "right", statusId: "statusRight", previewId: "previewRight" },
+        { key: "wrong", statusId: "statusWrong", previewId: "previewWrong" },
+        { key: "jumpscare", statusId: "statusJumpscare", previewId: "previewJumpscare" }
+      ];
+
+      map.forEach(({ key, statusId, previewId }) => {
+        const imgs = customMediaPool[key].images;
+        const auds = customMediaPool[key].audios;
+        const badge = document.getElementById(statusId);
+        const preview = document.getElementById(previewId);
+
+        if (imgs.length === 0 && auds.length === 0) {
+          badge.textContent = "Mặc định";
+          badge.classList.add("empty");
+          preview.innerHTML = `<span style="font-size:0.8rem; color:var(--text-muted);">Chưa có file tùy chỉnh (đang dùng dữ liệu mặc định)</span>`;
+        } else {
+          badge.textContent = `${imgs.length} ảnh • ${auds.length} âm thanh`;
+          badge.classList.remove("empty");
+          let html = "";
+          imgs.slice(0, 8).forEach(im => {
+            html += `<img src="${im.url}" class="media-thumb-mini" title="${im.name}" />`;
+          });
+          if (imgs.length > 8) {
+            html += `<span class="audio-chip">+${imgs.length - 8} ảnh</span>`;
+          }
+          auds.slice(0, 4).forEach(au => {
+            html += `<span class="audio-chip" title="${au.name}">🎵 ${au.name.slice(0, 16)}</span>`;
+          });
+          if (auds.length > 4) {
+            html += `<span class="audio-chip">+${auds.length - 4} âm thanh</span>`;
+          }
+          preview.innerHTML = html;
+        }
+      });
+    }
+
+    function getRandomCustomMedia(category) {
+      const pool = customMediaPool[category];
+      if (!pool) return { imgUrl: null, audioUrl: null };
+      const imgUrl = pool.images.length > 0
+        ? pool.images[Math.floor(Math.random() * pool.images.length)].url
+        : null;
+      const audioUrl = pool.audios.length > 0
+        ? pool.audios[Math.floor(Math.random() * pool.audios.length)].url
+        : null;
+      return { imgUrl, audioUrl };
+    }
+
+    function playCustomAudioUrl(url) {
+      if (!gameState.soundEnabled || gameState.volume <= 0 || !url) return false;
+      stopAllCustomAudios();
+      const audio = new Audio(url);
+      audio.volume = Math.min(1, Math.max(0, gameState.volume));
+      activeAudioElements.push(audio);
+      audio.play().catch(err => console.warn("Audio play blocked:", err));
+      return true;
+    }
+
+    function previewCategoryMedia(category) {
+      const { imgUrl, audioUrl } = getRandomCustomMedia(category);
+      if (category === "jumpscare") {
+        if (audioUrl) playCustomAudioUrl(audioUrl);
+        else playSound("catScreech");
+        triggerJumpscare("👻 TEST JUMPSCARE CỦA BẠN!", imgUrl || REAL_CAT_MEMES.screamingWhiteCat, true);
+        return;
+      }
+      if (audioUrl) {
+        playCustomAudioUrl(audioUrl);
+      } else {
+        playSound(category === "right" ? "ting" : "bruh");
+      }
+      if (imgUrl) {
+        triggerJumpscare(
+          category === "right" ? "✅ XEM THỬ ẢNH KHI TRẢ LỜI ĐÚNG!" : "❌ XEM THỬ ẢNH KHI TRẢ LỜI SAI!",
+          imgUrl,
+          true
+        );
+      }
+    }
+
+    // Bind input listeners for files and folders
+    function bindMediaInputs() {
+      const bindings = [
+        { id: "inputRightMedia", cat: "right" },
+        { id: "inputRightFolder", cat: "right" },
+        { id: "inputWrongMedia", cat: "wrong" },
+        { id: "inputWrongFolder", cat: "wrong" },
+        { id: "inputJumpMedia", cat: "jumpscare" },
+        { id: "inputJumpFolder", cat: "jumpscare" }
+      ];
+      bindings.forEach(({ id, cat }) => {
+        const el = document.getElementById(id);
+        el.addEventListener("change", async (e) => {
+          await saveFilesToCategory(cat, e.target.files);
+          e.target.value = "";
+        });
+      });
+    }
+
+    // Save & Load user preferences + Hall of Fame in localStorage
+    function savePersistentSettings() {
+      const data = {
+        timerEnabled: gameState.timerEnabled,
+        jumpscareEnabled: gameState.jumpscareEnabled,
+        soundEnabled: gameState.soundEnabled,
+        volume: gameState.volume,
+        hof1: document.getElementById("hofInput1")?.value || "",
+        hof2: document.getElementById("hofInput2")?.value || "",
+        hof3: document.getElementById("hofInput3")?.value || ""
+      };
+      try {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function saveHallOfFame() {
+      savePersistentSettings();
+    }
+
+    function loadPersistentSettings() {
+      try {
+        const raw = localStorage.getItem(SETTINGS_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+
+        if (typeof data.timerEnabled === "boolean" && data.timerEnabled !== gameState.timerEnabled) {
+          toggleTimerSetting(true);
+        }
+        if (typeof data.jumpscareEnabled === "boolean" && data.jumpscareEnabled !== gameState.jumpscareEnabled) {
+          toggleJumpscareSetting(true);
+        }
+        if (typeof data.soundEnabled === "boolean" && data.soundEnabled !== gameState.soundEnabled) {
+          toggleSoundSetting(true);
+        }
+        if (typeof data.volume === "number") {
+          gameState.volume = data.volume;
+          document.getElementById("volumeSlider").value = Math.round(data.volume * 100);
+        }
+        if (data.hof1) document.getElementById("hofInput1").value = data.hof1;
+        if (data.hof2) document.getElementById("hofInput2").value = data.hof2;
+        if (data.hof3) document.getElementById("hofInput3").value = data.hof3;
+      } catch (e) {}
+    }
+
+    /**************************************************************
+     * 2. DEFAULT PHOTOREALISTIC CAT MEME GALLERY
+     **************************************************************/
+    const REAL_CAT_MEMES = {
+      coolSunglasses: "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=1000&q=85",
+      intenseStare: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1000&q=85",
+      wideEyedShock: "https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=1000&q=85",
+      screamingWhiteCat: "https://images.unsplash.com/photo-1561948955-570b270e7c36?auto=format&fit=crop&w=1000&q=85",
+      smugConfident: "https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=1000&q=85",
+      thinking200IQ: "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=1000&q=85",
+      twoCatsHugging: "https://images.unsplash.com/photo-1548802673-380ab8ebc7b7?auto=format&fit=crop&w=1000&q=85",
+      cryingSadCat: "https://images.unsplash.com/photo-1519052537078-e6302a4968d4?auto=format&fit=crop&w=1000&q=85",
+      bossDarkCat: "https://images.unsplash.com/photo-1503777119540-ce54b422baff?auto=format&fit=crop&w=1000&q=85",
+      noddingCat: "https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?auto=format&fit=crop&w=1000&q=85"
+    };
+
+    function handleImgError(imgEl, mood) {
+      if (imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = "true";
+      const canvas = document.createElement("canvas");
+      canvas.width = 800;
+      canvas.height = 600;
+      const ctx = canvas.getContext("2d");
+      const grad = ctx.createRadialGradient(400, 300, 40, 400, 300, 450);
+      grad.addColorStop(0, "#2e1065");
+      grad.addColorStop(1, "#09090d");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 800, 600);
+      ctx.fillStyle = "#FFD43B";
+      ctx.font = "bold 32px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("📸 REAL CAT MEME (" + mood.toUpperCase() + ")", 400, 280);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "20px sans-serif";
+      ctx.fillText("Mở '📁 Kho Ảnh/Âm Thanh' để chọn thư mục ảnh từ máy!", 400, 330);
+      imgEl.src = canvas.toDataURL();
+    }
+
+    /**************************************************************
+     * 3. 10 CÂU HỎI SINH HỌC 11 - BÀI 13: BÀI TIẾT & CÂN BẰNG NỘI MÔI
+     **************************************************************/
+    const QUESTIONS_DATA = [
+      // ================= VÒNG 1: KHỞI ĐỘNG (CÂU 1 - 3) =================
+      {
+        id: 1,
+        roundNum: 1,
+        roundTitle: "🟢 VÒNG 1: KHỞI ĐỘNG – BÀI TIẾT CƠ BẢN",
+        question: "Cặp cơ quan bài tiết chủ yếu và sản phẩm bài tiết tương ứng nào sau đây là chính xác?",
+        options: {
+          A: "Phổi – thải CO₂; Thận – thải nước tiểu (urea, uric acid, creatinin...); Da – thải mồ hôi; Hệ tiêu hóa – thải Bilirubin.",
+          B: "Phổi – thải urea; Thận – thải Bilirubin; Da – thải khí CO₂; Hệ tiêu hóa – thải nước tiểu.",
+          C: "Gan – thải trực tiếp nước tiểu; Phổi – thải mồ hôi; Thận – thải CO₂; Da – thải Bilirubin.",
+          D: "Thận – chỉ thải nước tinh khiết; Phổi – thải O₂; Da – thải Bilirubin."
+        },
+        correct: "A",
+        explanation: "Phổi thải CO₂; Thận thải nước tiểu (nước, urea, uric acid, creatinin, ion vô cơ...); Da thải mồ hôi; Hệ tiêu hóa thải Bilirubin qua dịch mật.",
+        preMeme: {
+          img: REAL_CAT_MEMES.intenseStare,
+          top: "CÂU 1 KHỞI ĐỘNG...",
+          bottom: "CƠ QUAN NÀO THẢI CHẤT GÌ?",
+          tag: "😺 MÈO ĐANG KIỂM TRA KIẾN THỨC CƠ BẢN...",
+          fx: ""
+        },
+        postMeme: {
+          img: REAL_CAT_MEMES.smugConfident,
+          top: "CHÍNH XÁC TUYỆT ĐỐI!",
+          bottom: "NẮM CHẮC 4 CƠ QUAN BÀI TIẾT! 😼",
+          tag: "😎 MÈO TỰ TIN: 'QUÁ CHUẨN LUÔN'",
+          fx: ""
+        },
+        wrongMeme: {
+          img: REAL_CAT_MEMES.cryingSadCat,
+          top: "Ủa alo?!",
+          bottom: "PHỔI THẢI CO₂, TIÊU HÓA THẢI BILIRUBIN MÀ! 😿",
+          tag: "😿 MÈO KHÓC THÉT VÌ BẠN NHẦM!"
+        },
+        revealMsg: "CHÍNH XÁC! PHỔI – THẬN – DA – HỆ TIÊU HÓA!",
+        soundTypeRight: "ting",
+        soundTypeWrong: "bruh",
+        jumpscareOnWrong: false
+      },
+      {
+        id: 2,
+        roundNum: 1,
+        roundTitle: "🟢 VÒNG 1: KHỞI ĐỘNG – BÀI TIẾT CƠ BẢN",
+        question: "Mỗi quả thận của người có khoảng 1 triệu nephron. Trình tự đúng của quá trình tạo thành nước tiểu ở mỗi nephron là:",
+        options: {
+          A: "Tái hấp thu ở cầu thận → Lọc máu ở ống thận → Tiết chất thải ở nang Bowman.",
+          B: "Lọc máu ở cầu thận → Tái hấp thu các chất cần thiết ở ống thận → Tiết các chất thải ở ống thận và ống góp.",
+          C: "Tiết chất thải ở nang Bowman → Lọc máu ở ống góp → Tái hấp thu ở cầu thận.",
+          D: "Lọc máu ở ống góp → Tiết chất thải ở cầu thận → Tái hấp thu ở nang Bowman."
+        },
+        correct: "B",
+        explanation: "Nước tiểu hình thành qua 3 giai đoạn: (1) Lọc máu ở cầu thận tạo dịch lọc trong nang Bowman → (2) Tái hấp thu ở ống thận → (3) Tiết chất thải ở ống thận và ống góp.",
+        preMeme: {
+          img: REAL_CAT_MEMES.noddingCat,
+          top: "1 TRIỆU NEPHRON TRONG THẬN",
+          bottom: "TẠO NƯỚC TIỂU THEO TRÌNH TỰ NÀO?",
+          tag: "🧐 ĐỪNG ĐẢO LỘN CÁC BƯỚC NHÉ!",
+          fx: ""
+        },
+        postMeme: {
+          img: REAL_CAT_MEMES.noddingCat,
+          top: "LỌC → TÁI HẤP THU → TIẾT!",
+          bottom: "CHUẨN BÀI LUÔN! 👍",
+          tag: "😼 MÈO GẬT ĐẦU: 'CHUẨN KHÔNG CẦN CHỈNH'",
+          fx: ""
+        },
+        wrongMeme: {
+          img: REAL_CAT_MEMES.screamingWhiteCat,
+          top: "BRUHHH!",
+          bottom: "PHẢI LỌC Ở CẦU THẬN TRƯỚC CHỨ!",
+          tag: "🙀 MÈO TRỢN MẮT NGƠ NGÁC!"
+        },
+        revealMsg: "ĐÚNG RỒI! LỌC Ở CẦU THẬN → TÁI HẤP THU → TIẾT CHẤT THẢI!",
+        soundTypeRight: "ting",
+        soundTypeWrong: "bruh",
+        jumpscareOnWrong: false
+      },
+      {
+        id: 3,
+        roundNum: 1,
+        roundTitle: "🟢 VÒNG 1: KHỞI ĐỘNG – BÀI TIẾT CƠ BẢN",
+        question: "Mỗi ngày thận người lọc tạo ra khoảng 180 L dịch lọc cầu thận, nhưng chỉ thải ra khoảng 1,5 – 2 L nước tiểu chính thức vì sao?",
+        options: {
+          A: "Phần lớn máu đi thẳng vào tĩnh mạch thận mà không qua cầu thận.",
+          B: "Khoảng 99% nước và các chất cần thiết trong dịch lọc được tái hấp thu trở lại máu ở ống thận.",
+          C: "Nang Bowman giữ lại toàn bộ lượng nước để nuôi các tế bào phần tủy thận.",
+          D: "Ống góp phân hủy hoàn toàn các phân tử nước thành khí O₂ và H₂."
+        },
+        correct: "B",
+        explanation: "Từ ~180 L dịch lọc cầu thận ban đầu (từ 1700–1800 L máu qua thận/ngày), khoảng 99% nước và các chất dinh dưỡng, ion cần thiết được ống thận tái hấp thu vào máu.",
+        preMeme: {
+          img: REAL_CAT_MEMES.coolSunglasses,
+          top: "180 LÍT DỊCH LỌC CẦU THẬN",
+          bottom: "SAO CHỈ CÒN 1,5 - 2 LÍT NƯỚC TIỂU?",
+          tag: "🕶️ CẨN THẬN BẪY SỐ LIỆU!",
+          fx: ""
+        },
+        postMeme: {
+          img: REAL_CAT_MEMES.coolSunglasses,
+          top: "TÁI HẤP THU 99% Ở ỐNG THẬN!",
+          bottom: "NGẦU LÒI LUÔN! 🕶️",
+          tag: "😎 MÈO ĐEO KÍNH RÂM NGẦU LÒI",
+          fx: ""
+        },
+        wrongMeme: {
+          img: REAL_CAT_MEMES.wideEyedShock,
+          top: "HÙ! CHỌN NHẦM RỒI!",
+          bottom: "99% NƯỚC ĐƯỢC TÁI HẤP THU Ở ỐNG THẬN NHÉ!",
+          tag: "👻 BỊ MÈO HÙ VÌ QUÊN TÁI HẤP THU!"
+        },
+        revealMsg: "CHÍNH XÁC! ỐNG THẬN TÁI HẤP THU KHOẢNG 99% NƯỚC & CHẤT CẦN THIẾT!",
+        soundTypeRight: "ting",
+        soundTypeWrong: "jumpscareLight",
+        jumpscareOnWrong: true,
+        jumpscareCaption: "🙀 NẾU KHÔNG TÁI HẤP THU 99% THÌ CƠ THỂ MẤT HẾT NƯỚC RỒI!"
+      },
+
+      // ================= VÒNG 2: CĂNG NÃO (CÂU 4 - 7) =================
+      {
+        id: 4,
+        roundNum: 2,
+        roundTitle: "🟡 VÒNG 2: CĂNG NÃO – CÂN BẰNG NỘI MÔI",
+        question: "Bộ chỉ số hằng định nội môi bình thường nào sau đây ở người là chính xác?",
+        options: {
+          A: "Áp suất thẩm thấu ~300 mOsm/L; pH máu động mạch ~7,35; Glucose máu 3,9 – 6,4 mmol/L (70 – 110 mg/100 mL).",
+          B: "Áp suất thẩm thấu ~150 mOsm/L; pH máu động mạch ~6,50; Glucose máu 8,5 – 11,0 mmol/L.",
+          C: "Áp suất thẩm thấu ~500 mOsm/L; pH máu động mạch ~8,20; Glucose máu 1,5 – 2,5 mmol/L.",
+          D: "Áp suất thẩm thấu ~300 mOsm/L; pH máu động mạch ~7,35; Glucose máu 130 – 180 mg/100 mL."
+        },
+        correct: "A",
+        explanation: "Các chỉ số nội môi bình thường ở người: áp suất thẩm thấu trung bình 300 mOsm/L, pH máu động mạch ~7,35, nồng độ glucose máu 3,9 – 6,4 mmol/L (tương đương 70 – 110 mg/100 mL).",
+        preMeme: {
+          img: REAL_CAT_MEMES.thinking200IQ,
+          top: "VÒNG 2 CĂNG NÃO ĐÂY...",
+          bottom: "NHỚ CHUẨN 3 CHỈ SỐ NỘI MÔI CHƯA?",
+          tag: "🧠 KÍCH HOẠT NÃO BỘ 200 IQ...",
+          fx: "math"
+        },
+        postMeme: {
+          img: REAL_CAT_MEMES.thinking200IQ,
+          top: "300 mOsm/L • pH 7,35 • 3,9-6,4 mmol/L!",
+          bottom: "TRÍ NHỚ SIÊU PHÀM 200 IQ! 🧠✨",
+          tag: "🧠 MÈO SUY NGHĨ 200 IQ",
+          fx: "math"
+        },
+        wrongMeme: {
+          img: REAL_CAT_MEMES.cryingSadCat,
+          top: "OH NOOO!",
+          bottom: "ASTT 300 mOsm/L, pH 7,35, GLUCOSE 3,9-6,4 mmol/L MÀ!",
+          tag: "😿 TIẾNG 'OH NO' VANG LÊN..."
+        },
+        revealMsg: "CHUẨN XÁC! ASTT 300 mOsm/L – pH 7,35 – GLUCOSE 3,9–6,4 mmol/L!",
+        soundTypeRight: "ting",
+        soundTypeWrong: "ohNo",
+        jumpscareOnWrong: false
+      },
+      {
+        id: 5,
+        roundNum: 2,
+        roundTitle: "🟡 VÒNG 2: CĂNG NÃO – CÂN BẰNG NỘI MÔI",
+        question: "Hệ thống điều hòa cân bằng nội môi gồm 3 thành phần tham gia theo đúng trình tự nào?",
+        options: {
+          A: "Bộ phận điều khiển → Bộ phận tiếp nhận kích thích → Bộ phận thực hiện.",
+          B: "Bộ phận thực hiện → Bộ phận điều khiển → Bộ phận tiếp nhận kích thích.",
+          C: "Bộ phận tiếp nhận kích thích → Bộ phận điều khiển → Bộ phận thực hiện (có liên hệ ngược).",
+          D: "Bộ phận tiếp nhận kích thích → Bộ phận thực hiện → Bộ phận điều khiển."
+        },
+        correct: "C",
+        explanation: "Trình tự cơ chế điều hòa nội môi: Bộ phận tiếp nhận kích thích (thụ thể) → Bộ phận điều khiển (trung ương thần kinh/tuyến nội tiết) → Bộ phận thực hiện (thận, gan, phổi...) và tác động ngược lại (liên hệ ngược).",
+        preMeme: {
+          img: REAL_CAT_MEMES.intenseStare,
+          top: "CƠ CHẾ ĐIỀU HÒA NỘI MÔI",
+          bottom: "3 THÀNH PHẦN ĐI THEO THỨ TỰ NÀO?",
+          tag: "👀 CHỌN SAI CÂU NÀY LÀ MÈO HÙ ĐẤY!",
+          fx: ""
+        },
+        postMeme: {
+          img: REAL_CAT_MEMES.screamingWhiteCat,
+          top: "TIẾP NHẬN → ĐIỀU KHIỂN → THỰC HIỆN!",
+          bottom: "👉 CHÍNH XÁC LÀ ẺM!",
+          tag: "👉 MÈO CHỈ TAY: 'CHÍNH XÁC LÀ ẺM'",
+          fx: ""
+        },
+        wrongMeme: {
+          img: REAL_CAT_MEMES.wideEyedShock,
+          top: "SAI TRÌNH TỰ RỒI!",
+          bottom: "TIẾP NHẬN → ĐIỀU KHIỂN → THỰC HIỆN MỚI ĐÚNG!",
+          tag: "🙀 HÙ GIẬT MÌNH VÌ ĐẢO THỨ TỰ!"
+        },
+        revealMsg: "TIẾP NHẬN KÍCH THÍCH → ĐIỀU KHIỂN → THỰC HIỆN (LIÊN HỆ NGƯỢC)!",
+        soundTypeRight: "ting",
+        soundTypeWrong: "jumpscareLight",
+        jumpscareOnWrong: true,
+        jumpscareCaption: "🙀 CHƯA TIẾP NHẬN KÍCH THÍCH SAO ĐIỀU KHIỂN ĐƯỢC HẢ?!"
+      },
+      {
+        id: 6,
+        roundNum: 2,
+        roundTitle: "🟡 VÒNG 2: CĂNG NÃO – CÂN BẰNG NỘI MÔI",
+        question: "Sau bữa ăn giàu tinh bột làm glucose máu tăng cao, gan điều hòa đường huyết bằng cách nào?",
+        options: {
+          A: "Tuyến tụy tiết glucagon kích thích gan phân giải glycogen thành glucose đưa vào máu.",
+          B: "Tuyến tụy tiết insulin kích thích gan và tế bào nhận glucose, chuyển hóa glucose thành glycogen dự trữ.",
+          C: "Gan bài tiết trực tiếp toàn bộ lượng glucose dư thừa qua ống mật xuống ruột non.",
+          D: "Thận tiết insulin kích thích gan tổng hợp glucose từ lipid."
+        },
+        correct: "B",
+        explanation: "Khi glucose máu tăng, tuyến tụy tiết hormone insulin kích thích gan và tế bào cơ thể tăng thu nhận glucose và chuyển thành glycogen dự trữ, làm giảm đường huyết về mức ổn định.",
+        preMeme: {
+          img: REAL_CAT_MEMES.twoCatsHugging,
+          top: "INSULIN VÀ GLUCAGON",
+          bottom: "ĐƯỜNG HUYẾT TĂNG THÌ GAN LÀM GÌ?",
+          tag: "😼 CẨN THẬN NHẦM INSULIN VỚI GLUCAGON!",
+          fx: ""
+        },
+        postMeme: {
+          img: REAL_CAT_MEMES.twoCatsHugging,
+          top: "INSULIN → CHUYỂN THÀNH GLYCOGEN!",
+          bottom: "GAN & TỤY PHỐI HỢP NHỊP NHÀNG! 😻",
+          tag: "😻 HAI MÈO ÔM NHAU – PHỐI HỢP NHỊP NHÀNG",
+          fx: ""
+        },
+        wrongMeme: {
+          img: REAL_CAT_MEMES.screamingWhiteCat,
+          top: "MEOWWW! NHẦM HORMONE RỒI!",
+          bottom: "ĐƯỜNG TĂNG PHẢI TIẾT INSULIN NHÉ!",
+          tag: "😾 TIẾNG MÈO KÊU GIẬT MÌNH!"
+        },
+        revealMsg: "INSULIN KÍCH THÍCH GAN CHUYỂN GLUCOSE THÀNH GLYCOGEN DỰ TRỮ!",
+        soundTypeRight: "ting",
+        soundTypeWrong: "catScreech",
+        jumpscareOnWrong: true,
+        jumpscareCaption: "😾 GLUCAGON LÀ LÚC ĐÓI! ĐƯỜNG TĂNG PHẢI LÀ INSULIN CHỨ!"
+      },
+      {
+        id: 7,
+        roundNum: 2,
+        roundTitle: "🟡 VÒNG 2: CĂNG NÃO – CÂN BẰNG NỘI MÔI",
+        question: "Khi chạy nhanh hoặc lao động nặng sinh nhiều CO₂ làm pH máu giảm (tăng tính acid), phổi và thận phối hợp duy trì pH máu như thế nào?",
+        options: {
+          A: "Phổi tăng nhịp thở để thải CO₂; Thận điều chỉnh thải ion H⁺ và tái hấp thu ion HCO₃⁻.",
+          B: "Phổi giảm nhịp thở để giữ lại CO₂; Thận ngừng lọc hoàn toàn ion H⁺.",
+          C: "Phổi hấp thu thêm CO₂ từ không khí; Thận thải hết ion HCO₃⁻ ra nước tiểu.",
+          D: "Phổi tiết insulin; Thận tiết glucagon để trung hòa acid trong máu."
+        },
+        correct: "A",
+        explanation: "Phổi tăng thông khí (tăng nhịp và độ sâu hô hấp) đẩy nhanh CO₂ ra ngoài làm giảm H⁺; đồng thời thận tăng thải H⁺ và tái hấp thu hệ đệm HCO₃⁻ giúp giữ pH máu ổn định quanh 7,35.",
+        preMeme: {
+          img: REAL_CAT_MEMES.thinking200IQ,
+          top: "PHỔI & THẬN CÙNG GIỮ pH MÁU",
+          bottom: "CƠ CHẾ PHỐI HỢP CHUẨN LÀ GÌ?",
+          tag: "🧐 CÂU CUỐI TRƯỚC KHI VÀO VÒNG BOSS!",
+          fx: ""
+        },
+        postMeme: {
+          img: REAL_CAT_MEMES.noddingCat,
+          top: "THẢI CO₂ & ĐIỀU TIẾT H⁺ / HCO₃⁻!",
+          bottom: "CHUẨN TỪNG MILIMET! 📏",
+          tag: "😼 MÈO GẬT GÙ: 'CHUẨN SINH LÍ HỌC'",
+          fx: ""
+        },
+        wrongMeme: {
+          img: REAL_CAT_MEMES.cryingSadCat,
+          top: "*VỖ TAY LẸT ĐẸT...*",
+          bottom: "PHỔI THẢI CO₂, THẬN THẢI H⁺ & TÁI HẤP THU HCO₃⁻!",
+          tag: "👏 TIẾNG VỖ TAY LẸT ĐẸT..."
+        },
+        revealMsg: "TUYỆT VỜI! PHỔI THẢI CO₂ – THẬN ĐIỀU HÒA H⁺ VÀ HCO₃⁻!",
+        soundTypeRight: "ting",
+        soundTypeWrong: "sadClap",
+        jumpscareOnWrong: false
+      },
+
+      // ================= VÒNG 3: BOSS CUỐI (CÂU 8 - 10) =================
+      {
+        id: 8,
+        roundNum: 3,
+        roundTitle: "🔴 VÒNG 3: BOSS CUỐI – ĐỌC XÉT NGHIỆM & BẢO VỆ THẬN",
+        question: "Một người có kết quả xét nghiệm máu lúc đói: Glucose = 9,2 mmol/L (chuẩn 3,9–6,4); Urea = 5,1 mmol/L (chuẩn 2,5–7,5); Creatinin = 82 µmol/L (chuẩn 62–106). Nhận định nào đúng?",
+        options: {
+          A: "Bị suy thận nặng do Urea và Creatinin tăng cao, đường huyết bình thường.",
+          B: "Glucose máu cao vượt ngưỡng bình thường (nguy cơ đái tháo đường), chức năng lọc của thận hiện bình thường.",
+          C: "Bị hạ đường huyết nghiêm trọng cần truyền đường gấp.",
+          D: "Tất cả các chỉ số sinh hóa trên đều nằm trong giới hạn bình thường."
+        },
+        correct: "B",
+        explanation: "Glucose máu 9,2 mmol/L vượt mức chuẩn (3,9 – 6,4 mmol/L) cảnh báo tăng đường huyết/đái tháo đường, trong khi Urea (5,1) và Creatinin (82) đều trong ngưỡng bình thường.",
+        preMeme: {
+          img: REAL_CAT_MEMES.bossDarkCat,
+          top: "⚠️ BOSS 1: BÁC SĨ MÈO ĐỌC XÉT NGHIỆM ⚠️",
+          bottom: "GLUCOSE 9,2 mmol/L NÓI LÊN ĐIỀU GÌ?",
+          tag: "👹 MÈO BOSS ĐANG SOI BẢNG XÉT NGHIỆM!",
+          fx: "boss"
+        },
+        postMeme: {
+          img: REAL_CAT_MEMES.smugConfident,
+          top: "CHẨN ĐOÁN CHÍNH XÁC!",
+          bottom: "ĐƯỜNG HUYẾT CAO – THẬN BÌNH THƯỜNG! 🩺",
+          tag: "😎 BÁC SĨ MÈO GẬT ĐẦU TÁN THƯỞNG!",
+          fx: ""
+        },
+        wrongMeme: {
+          img: REAL_CAT_MEMES.screamingWhiteCat,
+          top: "CHẨN ĐOÁN NHẦM RỒI!",
+          bottom: "GLUCOSE 9,2 mmol/L LÀ CAO VƯỢT CHUẨN ĐẤY!",
+          tag: "🙀 MÈO BOSS HÙ VÌ ĐỌC NHẦM CHỈ SỐ!"
+        },
+        revealMsg: "CHÍNH XÁC! GLUCOSE 9,2 mmol/L VƯỢT NGƯỠNG CHUẨN (3,9–6,4 mmol/L)!",
+        soundTypeRight: "ting",
+        soundTypeWrong: "jumpscareLight",
+        jumpscareOnWrong: true,
+        jumpscareCaption: "🙀 BÁC SĨ MÈO HÙ! GLUCOSE 9,2 LÀ TĂNG ĐƯỜNG HUYẾT MÀ!"
+      },
+      {
+        id: 9,
+        roundNum: 3,
+        roundTitle: "🔴 VÒNG 3: BOSS CUỐI – ĐỌC XÉT NGHIỆM & BẢO VỆ THẬN",
+        question: "Bệnh nhân Y phù nề, mệt mỏi, xét nghiệm máu có Urea = 16,8 mmol/L (chuẩn 2,5–7,5) và Creatinin = 310 µmol/L (chuẩn 62–106). Nguyên nhân chính là do:",
+        options: {
+          A: "Suy giảm chức năng bài tiết của thận (suy thận), khiến các chất thải chứa nitrogen ứ đọng trong máu.",
+          B: "Tăng thông khí phổi quá mức làm giảm CO₂ máu.",
+          C: "Gan tăng cường phân giải glycogen quá mức.",
+          D: "Uống quá nhiều nước lọc tinh khiết mỗi ngày."
+        },
+        correct: "A",
+        explanation: "Urea và Creatinin là hai chất thải được thận lọc và đào thải qua nước tiểu. Khi cả hai tăng vọt trong máu chứng tỏ khả năng lọc của thận bị suy giảm (suy thận).",
+        preMeme: {
+          img: REAL_CAT_MEMES.bossDarkCat,
+          top: "⚠️ BOSS 2: UREA & CREATININ TĂNG VỌT ⚠️",
+          bottom: "CƠ QUAN NÀO ĐANG GẶP NGUY HIỂM?",
+          tag: "👹 CẨN THẬN BẪY SUY THẬN!",
+          fx: "boss"
+        },
+        postMeme: {
+          img: REAL_CAT_MEMES.coolSunglasses,
+          top: "SUY GIẢM CHỨC NĂNG THẬN!",
+          bottom: "BẮT BỆNH CHUẨN XÁC 100%! 🩺",
+          tag: "😎 MÈO CHUYÊN GIA Y SINH!",
+          fx: ""
+        },
+        wrongMeme: {
+          img: REAL_CAT_MEMES.screamingWhiteCat,
+          top: "UREA & CREATININ Ứ ĐỌNG!",
+          bottom: "ĐÓ LÀ DẤU HIỆU CỦA SUY THẬN NHÉ!",
+          tag: "🙀 MÈO BOSS HÙ!"
+        },
+        revealMsg: "CHUẨN XÁC! UREA & CREATININ TĂNG CAO DO SUY GIẢM CHỨC NĂNG LỌC CỦA THẬN!",
+        soundTypeRight: "ting",
+        soundTypeWrong: "catScreech",
+        jumpscareOnWrong: true,
+        jumpscareCaption: "😾 UREA VÀ CREATININ DO THẬN LỌC! TĂNG CAO LÀ SUY THẬN ĐẤY!"
+      },
+      {
+        id: 10,
+        roundNum: 3,
+        roundTitle: "🔴 VÒNG 3: TRÙM CUỐI – BẢO VỆ HỆ TIẾT NIỆU",
+        question: "Hành động nào sau đây là nguyên nhân trực tiếp làm tăng nguy cơ sỏi thận và tổn thương ống thận?",
+        options: {
+          A: "Uống đủ nước mỗi ngày và không nhịn tiểu.",
+          B: "Ăn nhạt vừa phải, hạn chế thực phẩm quá giàu đạm và chất tạo sỏi.",
+          C: "Thường xuyên nhịn tiểu, uống ít nước, ăn quá mặn và tự ý lạm dụng thuốc giảm đau/kháng sinh.",
+          D: "Tập thể dục đều đặn và khám sức khỏe định kì."
+        },
+        correct: "C",
+        explanation: "Uống ít nước và nhịn tiểu làm nước tiểu cô đặc, dễ kết tinh muối khoáng gây sỏi thận; ăn quá mặn và lạm dụng thuốc làm thận quá tải và tổn thương ống thận.",
+        preMeme: {
+          img: REAL_CAT_MEMES.bossDarkCat,
+          top: "⚠️ TRÙM CUỐI CÂU 10 / 10 ⚠️",
+          bottom: "THÓI QUEN NÀO HẠI THẬN NHẤT?",
+          tag: "👹 TRÙM CUỐI MÈO NỘI MÔI XUẤT HIỆN!",
+          fx: "boss"
+        },
+        postMeme: {
+          img: REAL_CAT_MEMES.screamingWhiteCat,
+          top: "ĐÁNG SỢ THẬT!",
+          bottom: "BẠN ĐÃ HẠ GỤC TRÙM CUỐI SINH HỌC 11! 🏆",
+          tag: "🙀 MÈO BOSS TRỢN MẮT: 'ĐÁNG SỢ THẬT!'",
+          fx: ""
+        },
+        wrongMeme: {
+          img: REAL_CAT_MEMES.screamingWhiteCat,
+          top: "ĐÁNG SỢ THẬT!",
+          bottom: "ĐÁP ÁN ĐÚNG LÀ C NHÉ! ĐỪNG NHỊN TIỂU HAY LẠM DỤNG THUỐC!",
+          tag: "🙀 MÈO BOSS TRỢN MẮT: 'ĐÁNG SỢ THẬT!'"
+        },
+        revealMsg: "CHÚC MỪNG! BẠN ĐÃ HOÀN THÀNH TOÀN BỘ 10 CÂU HỎI BÀI 13!",
+        soundTypeRight: "bossDefeat",
+        soundTypeWrong: "bossDefeat",
+        alwaysJumpscareOnReveal: true,
+        jumpscareCaption: "🙀 ĐÁNG SỢ THẬT! BẠN ĐÃ CHINH PHỤC TRÙM CUỐI BÀI 13!"
+      }
+    ];
+
+    /**************************************************************
+     * 4. GAME STATE MANAGEMENT
+     **************************************************************/
+    const gameState = {
+      currentQuestionIdx: 0,
+      selectedOption: null,
+      isRevealed: false,
+      score: 0,
+      history: [],
+      timerEnabled: true,
+      jumpscareEnabled: true,
+      soundEnabled: true,
+      volume: 0.8,
+      timeLeft: 20,
+      timerInterval: null,
+      bossPulseInterval: null
+    };
+
+    /**************************************************************
+     * 5. WEB AUDIO API SOUND ENGINE (FALLBACK WHEN NO CUSTOM AUDIO)
+     **************************************************************/
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+          audioCtx = new AudioContext();
+        }
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playSound(type) {
+      if (!gameState.soundEnabled || gameState.volume <= 0) return;
+      initAudio();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+      const masterGain = audioCtx.createGain();
+      masterGain.gain.setValueAtTime(gameState.volume * 0.55, now);
+      masterGain.connect(audioCtx.destination);
+
+      if (type === "startGame") {
+        const notes = [261.63, 329.63, 392.0, 523.25, 659.25];
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(freq, now + i * 0.065);
+          g.gain.setValueAtTime(0.25, now + i * 0.065);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.065 + 0.25);
+          osc.connect(g);
+          g.connect(masterGain);
+          osc.start(now + i * 0.065);
+          osc.stop(now + i * 0.065 + 0.26);
+        });
+      } 
+      else if (type === "ting") {
+        const freqs = [587.33, 880, 1174.66];
+        freqs.forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(f, now + idx * 0.09);
+          g.gain.setValueAtTime(0.45, now + idx * 0.09);
+          g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.45);
+          osc.connect(g);
+          g.connect(masterGain);
+          osc.start(now + idx * 0.09);
+          osc.stop(now + idx * 0.09 + 0.46);
+        });
+      }
+      else if (type === "bruh") {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(135, now);
+        osc.frequency.exponentialRampToValueAtTime(65, now + 0.55);
+        g.gain.setValueAtTime(0.45, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+        osc.connect(g);
+        g.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + 0.6);
+      }
+      else if (type === "ohNo") {
+        const freqs = [440, 392, 349.23, 293.66];
+        freqs.forEach((f, i) => {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = "square";
+          osc.frequency.setValueAtTime(f, now + i * 0.14);
+          g.gain.setValueAtTime(0.22, now + i * 0.14);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.18);
+          osc.connect(g);
+          g.connect(masterGain);
+          osc.start(now + i * 0.14);
+          osc.stop(now + i * 0.14 + 0.19);
+        });
+      }
+      else if (type === "sadClap") {
+        [0, 0.28, 0.62, 1.02].forEach((offset) => {
+          const bufferSize = audioCtx.sampleRate * 0.06;
+          const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.3));
+          }
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = buffer;
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.setValueAtTime(1100, now + offset);
+          const g = audioCtx.createGain();
+          g.gain.setValueAtTime(0.45, now + offset);
+          g.gain.exponentialRampToValueAtTime(0.01, now + offset + 0.06);
+          noise.connect(filter);
+          filter.connect(g);
+          g.connect(masterGain);
+          noise.start(now + offset);
+        });
+      }
+      else if (type === "catScreech" || type === "jumpscareLight" || type === "bossDefeat") {
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc1.type = "sawtooth";
+        osc2.type = "triangle";
+
+        osc1.frequency.setValueAtTime(520, now);
+        osc1.frequency.linearRampToValueAtTime(1150, now + 0.14);
+        osc1.frequency.exponentialRampToValueAtTime(380, now + 0.55);
+
+        osc2.frequency.setValueAtTime(196, now);
+        osc2.frequency.setValueAtTime(207.65, now + 0.05);
+
+        g.gain.setValueAtTime(0.42, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+
+        osc1.connect(g);
+        osc2.connect(g);
+        g.connect(masterGain);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + 0.62);
+        osc2.stop(now + 0.62);
+      }
+      else if (type === "whoosh") {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(480, now);
+        osc.frequency.exponentialRampToValueAtTime(720, now + 0.09);
+        osc.frequency.exponentialRampToValueAtTime(340, now + 0.22);
+        g.gain.setValueAtTime(0.2, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.connect(g);
+        g.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      }
+      else if (type === "tick") {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, now);
+        g.gain.setValueAtTime(0.12, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        osc.connect(g);
+        g.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + 0.06);
+      }
+      else if (type === "bossHeartbeat") {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(75, now);
+        osc.frequency.exponentialRampToValueAtTime(42, now + 0.22);
+        g.gain.setValueAtTime(0.32, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.connect(g);
+        g.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      }
+      else if (type === "victory") {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(f, now + idx * 0.11);
+          g.gain.setValueAtTime(0.38, now + idx * 0.11);
+          g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.65);
+          osc.connect(g);
+          g.connect(masterGain);
+          osc.start(now + idx * 0.11);
+          osc.stop(now + idx * 0.11 + 0.68);
+        });
+      }
+    }
+
+    function startBossAmbientPulse() {
+      stopBossAmbientPulse();
+      playSound("bossHeartbeat");
+      gameState.bossPulseInterval = setInterval(() => {
+        if (document.body.classList.contains("boss-active") && !gameState.isRevealed) {
+          playSound("bossHeartbeat");
+        }
+      }, 1100);
+    }
+
+    function stopBossAmbientPulse() {
+      if (gameState.bossPulseInterval) {
+        clearInterval(gameState.bossPulseInterval);
+        gameState.bossPulseInterval = null;
+      }
+    }
+
+    /**************************************************************
+     * 6. JUMPSCARE CONTROLLER (USES CUSTOM JUMPSCARE FOLDER IF SET)
+     **************************************************************/
+    function triggerJumpscare(customCaption, fallbackImgUrl, forceShow = false) {
+      if (!gameState.jumpscareEnabled && !forceShow) return;
+
+      const customJump = getRandomCustomMedia("jumpscare");
+      const overlay = document.getElementById("jumpscareOverlay");
+      const img = document.getElementById("jumpscareImg");
+      const cap = document.getElementById("jumpscareCaption");
+
+      delete img.dataset.fallbackApplied;
+      img.src = customJump.imgUrl || fallbackImgUrl || REAL_CAT_MEMES.screamingWhiteCat;
+      cap.textContent = customCaption || "🙀 ĐÁNG SỢ THẬT! CẨN THẬN BỊ MÈO HÙ!";
+
+      overlay.classList.add("active");
+      document.getElementById("stageContainer").classList.add("glitch-transition");
+
+      setTimeout(() => {
+        overlay.classList.remove("active");
+        document.getElementById("stageContainer").classList.remove("glitch-transition");
+      }, 1250);
+    }
+
+    function testAudioAndSpook() {
+      const customJump = getRandomCustomMedia("jumpscare");
+      if (!playCustomAudioUrl(customJump.audioUrl)) {
+        playSound("catScreech");
+      }
+      triggerJumpscare(
+        "😼 TEST THỬ ĐỘ GIẬT MÌNH! ĐÃ SẴN SÀNG CHƯA?!",
+        customJump.imgUrl || REAL_CAT_MEMES.wideEyedShock,
+        true
+      );
+    }
+
+    /**************************************************************
+     * 7. NAVIGATION & QUIZ FLOW ENGINE
+     **************************************************************/
+    function renderProgressBar() {
+      const track = document.getElementById("progressTrack");
+      track.innerHTML = "";
+      QUESTIONS_DATA.forEach((q, idx) => {
+        const dot = document.createElement("div");
+        dot.className = "progress-step" + (q.roundNum === 3 ? " boss-step" : "");
+        dot.textContent = q.id === 10 ? "👹" : q.id;
+        dot.title = `Câu ${q.id}`;
+
+        const hist = gameState.history.find(h => h.id === q.id);
+        if (hist) {
+          dot.classList.add(hist.isRight ? "done-correct" : "done-wrong");
+        }
+        if (
+          document.getElementById("screenQuiz").classList.contains("active") &&
+          gameState.currentQuestionIdx === idx
+        ) {
+          dot.classList.add("active");
+        }
+        track.appendChild(dot);
+      });
+
+      document.getElementById("scoreCounter").textContent = `${gameState.score}/${QUESTIONS_DATA.length}`;
+    }
+
+    function showScreen(screenId) {
+      stopAllCustomAudios();
+      const stage = document.getElementById("stageContainer");
+      stage.classList.remove("glitch-transition");
+      void stage.offsetWidth;
+      stage.classList.add("glitch-transition");
+
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(screenId).classList.add("active");
+
+      if (screenId !== "screenQuiz") {
+        document.body.classList.remove("boss-active");
+        stopQuestionTimer();
+        stopBossAmbientPulse();
+      }
+      renderProgressBar();
+    }
+
+    function goToRulesSlide() {
+      playSound("startGame");
+      showScreen("screenRules");
+    }
+
+    function startQuizFromRules() {
+      playSound("startGame");
+      gameState.currentQuestionIdx = 0;
+      gameState.score = 0;
+      gameState.history = [];
+      showScreen("screenQuiz");
+      loadQuestion(0);
+    }
+
+    function loadQuestion(index) {
+      stopAllCustomAudios();
+      const q = QUESTIONS_DATA[index];
+      gameState.currentQuestionIdx = index;
+      gameState.selectedOption = null;
+      gameState.isRevealed = false;
+
+      if (q.roundNum === 3) {
+        document.body.classList.add("boss-active");
+        startBossAmbientPulse();
+      } else {
+        document.body.classList.remove("boss-active");
+        stopBossAmbientPulse();
+      }
+
+      const roundPill = document.getElementById("roundPill");
+      roundPill.textContent = q.roundTitle;
+      roundPill.className = `round-pill round-${q.roundNum}`;
+
+      document.getElementById("questionCounterTitle").textContent =
+        q.roundNum === 3 ? `🔥 BOSS VÒNG 3 (CÂU ${q.id} / ${QUESTIONS_DATA.length})` : `CÂU HỎI ${q.id} / ${QUESTIONS_DATA.length}`;
+
+      document.getElementById("questionText").textContent = `Câu ${q.id}: ${q.question}`;
+      ["A", "B", "C", "D"].forEach(letter => {
+        const btn = document.getElementById(`optBtn${letter}`);
+        const txt = document.getElementById(`optText${letter}`);
+        txt.textContent = q.options[letter];
+        btn.className = "option-btn";
+        btn.disabled = false;
+      });
+
+      updateQuizMemeBox(
+        q.preMeme.img,
+        q.preMeme.top,
+        q.preMeme.bottom,
+        q.preMeme.tag,
+        q.preMeme.fx,
+        `📸 CÂU #${q.id < 10 ? "0" + q.id : q.id}`
+      );
+
+      document.getElementById("feedbackMainMsg").textContent =
+        "👉 Bước 1: Chọn một đáp án A, B, C hoặc D.";
+      document.getElementById("feedbackMainMsg").style.color = "var(--highlight-yellow)";
+      document.getElementById("feedbackSubMsg").textContent =
+        "Bước 2: Nhấn 'XÁC NHẬN / MỞ ĐÁP ÁN' (hoặc phím Enter) để công bố kết quả và giải thích!";
+
+      document.getElementById("btnRevealAnswer").disabled = true;
+      const btnNext = document.getElementById("btnNextQuestion");
+      btnNext.disabled = true;
+      document.getElementById("btnNextText").textContent =
+        index === QUESTIONS_DATA.length - 1 ? "XEM TỔNG KẾT 🏆" : "CÂU TIẾP THEO ➔";
+
+      renderProgressBar();
+      startQuestionTimer();
+    }
+
+    function updateQuizMemeBox(imgUrl, topText, bottomText, statusTag, fxType, cornerBadge) {
+      const imgEl = document.getElementById("quizCatImg");
+      delete imgEl.dataset.fallbackApplied;
+      imgEl.src = imgUrl;
+      document.getElementById("quizMemeTop").textContent = topText || "";
+      document.getElementById("quizMemeBottom").textContent = bottomText || "";
+      document.getElementById("memeStatusTag").textContent = statusTag || "";
+      if (cornerBadge) {
+        document.getElementById("quizMemeCorner").textContent = cornerBadge;
+      }
+
+      const fxLayer = document.getElementById("quizMemeFxLayer");
+      fxLayer.innerHTML = "";
+      if (fxType === "math") {
+        fxLayer.innerHTML = `
+          <div class="math-overlay">
+            <span>300 mOsm/L</span>
+            <span>pH = 7,35</span>
+            <span>180L ➔ 1,5L</span>
+            <span>H⁺ + HCO₃⁻</span>
+            <span>200 IQ SINH 11</span>
+          </div>
+        `;
+      }
+    }
+
+    function selectOption(letter) {
+      if (gameState.isRevealed) return;
+      gameState.selectedOption = letter;
+      playSound("tick");
+
+      ["A", "B", "C", "D"].forEach(l => {
+        const btn = document.getElementById(`optBtn${l}`);
+        btn.classList.toggle("selected-pending", l === letter);
+      });
+
+      const q = QUESTIONS_DATA[gameState.currentQuestionIdx];
+      document.getElementById("feedbackMainMsg").textContent =
+        `🔒 Đã chọn tạm đáp án [${letter}].`;
+      document.getElementById("feedbackSubMsg").textContent =
+        `Nhấn "🔓 XÁC NHẬN / MỞ ĐÁP ÁN" (hoặc phím Enter) để xem mèo phán xử!`;
+
+      document.getElementById("btnRevealAnswer").disabled = false;
+    }
+
+    function revealCurrentAnswer() {
+      if (gameState.isRevealed || !gameState.selectedOption) return;
+      gameState.isRevealed = true;
+      stopQuestionTimer();
+      stopBossAmbientPulse();
+
+      const q = QUESTIONS_DATA[gameState.currentQuestionIdx];
+      const picked = gameState.selectedOption;
+      const isRight = picked === q.correct;
+
+      if (isRight) {
+        gameState.score++;
+      }
+
+      gameState.history.push({
+        id: q.id,
+        question: q.question,
+        picked,
+        pickedText: q.options[picked],
+        correct: q.correct,
+        correctText: q.options[q.correct],
+        explanation: q.explanation,
+        isRight
+      });
+
+      ["A", "B", "C", "D"].forEach(l => {
+        const btn = document.getElementById(`optBtn${l}`);
+        btn.classList.remove("selected-pending");
+        btn.disabled = true;
+
+        if (l === q.correct) {
+          btn.classList.add("revealed-correct");
+        } else if (l === picked && !isRight) {
+          btn.classList.add("revealed-wrong");
+        } else {
+          btn.classList.add("dimmed");
+        }
+      });
+
+      // Custom media priority: Right folder -> Wrong folder -> Jumpscare folder
+      const customRight = getRandomCustomMedia("right");
+      const customWrong = getRandomCustomMedia("wrong");
+      const customJump = getRandomCustomMedia("jumpscare");
+
+      if (q.alwaysJumpscareOnReveal) {
+        if (!playCustomAudioUrl(customJump.audioUrl)) {
+          playSound(q.soundTypeRight);
+        }
+        triggerJumpscare(
+          q.jumpscareCaption,
+          customJump.imgUrl || REAL_CAT_MEMES.screamingWhiteCat
+        );
+        const targetMeme = isRight ? q.postMeme : q.wrongMeme;
+        const chosenSideImg = isRight
+          ? (customRight.imgUrl || targetMeme.img)
+          : (customWrong.imgUrl || targetMeme.img);
+        updateQuizMemeBox(chosenSideImg, targetMeme.top, targetMeme.bottom, targetMeme.tag, "", "👹 BOSS REACTION");
+      } else if (isRight) {
+        if (!playCustomAudioUrl(customRight.audioUrl)) {
+          playSound(q.soundTypeRight);
+        }
+        updateQuizMemeBox(
+          customRight.imgUrl || q.postMeme.img,
+          q.postMeme.top,
+          q.postMeme.bottom,
+          q.postMeme.tag,
+          q.postMeme.fx,
+          "✅ 200 IQ CAT"
+        );
+      } else {
+        if (q.jumpscareOnWrong) {
+          if (!playCustomAudioUrl(customJump.audioUrl)) {
+            if (!playCustomAudioUrl(customWrong.audioUrl)) {
+              playSound(q.soundTypeWrong);
+            }
+          }
+          triggerJumpscare(
+            q.jumpscareCaption,
+            customJump.imgUrl || customWrong.imgUrl || q.wrongMeme.img
+          );
+        } else {
+          if (!playCustomAudioUrl(customWrong.audioUrl)) {
+            playSound(q.soundTypeWrong);
+          }
+        }
+        updateQuizMemeBox(
+          customWrong.imgUrl || q.wrongMeme.img,
+          q.wrongMeme.top,
+          q.wrongMeme.bottom,
+          q.wrongMeme.tag,
+          "",
+          "😹 MÈO TROLL"
+        );
+      }
+
+      const mainMsgEl = document.getElementById("feedbackMainMsg");
+      const subMsgEl = document.getElementById("feedbackSubMsg");
+
+      if (isRight) {
+        mainMsgEl.textContent = `✅ ${q.revealMsg}`;
+        mainMsgEl.style.color = "var(--correct-green)";
+        subMsgEl.textContent = `💡 Giải thích: ${q.explanation}`;
+      } else {
+        mainMsgEl.textContent = `❌ CHƯA CHÍNH XÁC! (Đáp án đúng: ${q.correct})`;
+        mainMsgEl.style.color = "var(--neon-red)";
+        subMsgEl.textContent = `💡 Giải thích: ${q.explanation}`;
+      }
+
+      document.getElementById("btnRevealAnswer").disabled = true;
+      document.getElementById("btnNextQuestion").disabled = false;
+      renderProgressBar();
+    }
+
+    function nextQuestion() {
+      if (!gameState.isRevealed) return;
+      playSound("whoosh");
+
+      if (gameState.currentQuestionIdx < QUESTIONS_DATA.length - 1) {
+        loadQuestion(gameState.currentQuestionIdx + 1);
+      } else {
+        goToSummarySlide();
+      }
+    }
+
+    function goToSummarySlide() {
+      playSound("victory");
+      showScreen("screenSummary");
+      document.getElementById("finalScoreText").textContent = `${gameState.score} / ${QUESTIONS_DATA.length} CÂU ĐÚNG`;
+      launchConfetti(140);
+    }
+
+    /**************************************************************
+     * 8. 20-SECOND COUNTDOWN TIMER
+     **************************************************************/
+    function startQuestionTimer() {
+      stopQuestionTimer();
+      const widget = document.getElementById("timerWidget");
+      const text = document.getElementById("timerText");
+      widget.classList.remove("urgent");
+
+      if (!gameState.timerEnabled) {
+        text.textContent = "OFF";
+        return;
+      }
+
+      gameState.timeLeft = 20;
+      text.textContent = `${gameState.timeLeft}s`;
+
+      gameState.timerInterval = setInterval(() => {
+        if (gameState.isRevealed) {
+          stopQuestionTimer();
+          return;
+        }
+        gameState.timeLeft--;
+        text.textContent = `${gameState.timeLeft}s`;
+
+        if (gameState.timeLeft <= 5 && gameState.timeLeft > 0) {
+          widget.classList.add("urgent");
+          playSound("tick");
+        }
+
+        if (gameState.timeLeft <= 0) {
+          stopQuestionTimer();
+          text.textContent = "HẾT GIỜ!";
+          playSound("bruh");
+          document.getElementById("memeStatusTag").textContent = "⏰ HẾT 20 GIÂY! CHỐT ĐÁP ÁN NGAY NÀO!";
+        }
+      }, 1000);
+    }
+
+    function stopQuestionTimer() {
+      if (gameState.timerInterval) {
+        clearInterval(gameState.timerInterval);
+        gameState.timerInterval = null;
+      }
+      document.getElementById("timerWidget").classList.remove("urgent");
+    }
+
+    function resetQuestionTimer() {
+      if (!gameState.isRevealed) {
+        startQuestionTimer();
+      }
+    }
+
+    /**************************************************************
+     * 9. SETTINGS TOGGLES & MODALS
+     **************************************************************/
+    function toggleTimerSetting(skipSave = false) {
+      gameState.timerEnabled = !gameState.timerEnabled;
+      const btn = document.getElementById("btnToggleTimer");
+      btn.textContent = gameState.timerEnabled ? "⏱️ 20s: BẬT" : "⏱️ 20s: TẮT";
+      btn.className = "ctrl-btn " + (gameState.timerEnabled ? "active-toggle" : "off-toggle");
+      if (!skipSave) savePersistentSettings();
+
+      if (document.getElementById("screenQuiz").classList.contains("active") && !gameState.isRevealed) {
+        startQuestionTimer();
+      }
+    }
+
+    function toggleJumpscareSetting(skipSave = false) {
+      gameState.jumpscareEnabled = !gameState.jumpscareEnabled;
+      const btn = document.getElementById("btnToggleJumpscare");
+      btn.textContent = gameState.jumpscareEnabled ? "👻 HÙ: BẬT" : "👻 HÙ: TẮT";
+      btn.className = "ctrl-btn " + (gameState.jumpscareEnabled ? "active-toggle" : "off-toggle");
+      if (!skipSave) savePersistentSettings();
+    }
+
+    function toggleSoundSetting(skipSave = false) {
+      gameState.soundEnabled = !gameState.soundEnabled;
+      const btn = document.getElementById("btnToggleSound");
+      btn.textContent = gameState.soundEnabled ? "🔊" : "🔇";
+      btn.className = "ctrl-btn " + (gameState.soundEnabled ? "active-toggle" : "off-toggle");
+      if (!gameState.soundEnabled) stopAllCustomAudios();
+      if (!skipSave) savePersistentSettings();
+    }
+
+    function changeVolume(val) {
+      gameState.volume = Number(val) / 100;
+      if (gameState.volume > 0 && !gameState.soundEnabled) {
+        toggleSoundSetting(true);
+      }
+      savePersistentSettings();
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function restartGame() {
+      playSound("startGame");
+      gameState.currentQuestionIdx = 0;
+      gameState.score = 0;
+      gameState.history = [];
+      showScreen("screenIntro");
+    }
+
+    function goHomeConfirm() {
+      showScreen("screenIntro");
+    }
+
+    function celebrateHallOfFame() {
+      playSound("victory");
+      launchConfetti(120);
+    }
+
+    function openMediaManagerModal() {
+      updateMediaManagerUI();
+      updateStorageEstimate();
+      document.getElementById("mediaManagerModal").classList.add("active");
+    }
+
+    function closeMediaManagerModal() {
+      stopAllCustomAudios();
+      document.getElementById("mediaManagerModal").classList.remove("active");
+    }
+
+    function openReviewModal() {
+      const body = document.getElementById("reviewModalBody");
+      body.innerHTML = "";
+
+      QUESTIONS_DATA.forEach(q => {
+        const h = gameState.history.find(item => item.id === q.id);
+        const itemDiv = document.createElement("div");
+        itemDiv.className = "review-item" + (h && !h.isRight ? " was-wrong" : "");
+        const pickedStr = h
+          ? `Bạn đã chọn: <strong>${h.picked}. ${h.pickedText}</strong> (${h.isRight ? "✅ Đúng" : "❌ Sai"})`
+          : `Chưa trả lời`;
+
+        itemDiv.innerHTML = `
+          <div style="font-weight:800; color:var(--highlight-yellow); font-size:1.05rem; margin-bottom:4px;">
+            Câu ${q.id}: ${q.question}
+          </div>
+          <div style="color:#86efac; font-weight:700; margin-bottom:4px;">
+            ✔ Đáp án đúng: ${q.correct}. ${q.options[q.correct]}
+          </div>
+          <div style="color:#e4e4e7; font-size:0.92rem; margin-bottom:4px;">
+            ${pickedStr}
+          </div>
+          <div style="color:#a1a1aa; font-size:0.9rem;">
+            💡 <em>Giải thích: ${q.explanation}</em>
+          </div>
+        `;
+        body.appendChild(itemDiv);
+      });
+
+      document.getElementById("reviewModal").classList.add("active");
+    }
+
+    function closeReviewModal() {
+      document.getElementById("reviewModal").classList.remove("active");
+    }
+
+    function openFinaleModal() {
+      playSound("victory");
+      launchConfetti(150);
+      document.getElementById("finaleModal").classList.add("active");
+    }
+
+    function closeFinaleModal() {
+      document.getElementById("finaleModal").classList.remove("active");
+    }
+
+    /**************************************************************
+     * 10. KEYBOARD SHORTCUTS
+     **************************************************************/
+    window.addEventListener("keydown", (e) => {
+      if (document.activeElement && document.activeElement.tagName === "INPUT") {
+        return;
+      }
+      if (document.querySelector(".modal-backdrop.active")) {
+        if (e.key === "Escape") {
+          closeMediaManagerModal();
+          closeReviewModal();
+          closeFinaleModal();
+        }
+        return;
+      }
+
+      const key = e.key.toUpperCase();
+
+      if (document.getElementById("screenQuiz").classList.contains("active")) {
+        if (["A", "B", "C", "D"].includes(key) && !gameState.isRevealed) {
+          selectOption(key);
+        } else if (
+          ["ARROWUP", "ARROWDOWN", "ARROWLEFT", "ARROWRIGHT"].includes(key) &&
+          !gameState.isRevealed
+        ) {
+          e.preventDefault();
+          const order = ["A", "B", "C", "D"];
+          let currIdx = order.indexOf(gameState.selectedOption);
+          if (currIdx === -1) currIdx = 0;
+          else if (key === "ARROWRIGHT" || key === "ARROWDOWN") currIdx = (currIdx + 1) % 4;
+          else currIdx = (currIdx + 3) % 4;
+          selectOption(order[currIdx]);
+        } else if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          if (!gameState.isRevealed && gameState.selectedOption) {
+            revealCurrentAnswer();
+          } else if (gameState.isRevealed) {
+            nextQuestion();
+          }
+        }
+      } else if (document.getElementById("screenIntro").classList.contains("active")) {
+        if (e.key === "Enter") {
+          goToRulesSlide();
+        }
+      } else if (document.getElementById("screenRules").classList.contains("active")) {
+        if (e.key === "Enter") {
+          startQuizFromRules();
+        }
+      }
+
+      if (key === "T") {
+        toggleTimerSetting();
+      } else if (key === "H") {
+        testAudioAndSpook();
+      }
+    });
+
+    /**************************************************************
+     * 11. PARTICLE BACKGROUND & CONFETTI ANIMATION ENGINE
+     **************************************************************/
+    const bgCanvas = document.getElementById("bgCanvas");
+    const bgCtx = bgCanvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvases() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function initParticles() {
+      particles = [];
+      const count = 45;
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: Math.random() * 2.4 + 0.8,
+          dx: (Math.random() - 0.5) * 0.55,
+          dy: (Math.random() - 0.5) * 0.55,
+          color: i % 3 === 0 ? "#FF3158" : i % 3 === 1 ? "#8B5CF6" : "#FFD43B"
+        });
+      }
+    }
+
+    function animateBg() {
+      bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+      for (let p of particles) {
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.x < 0) p.x = bgCanvas.width;
+        if (p.x > bgCanvas.width) p.x = 0;
+        if (p.y < 0) p.y = bgCanvas.height;
+        if (p.y > bgCanvas.height) p.y = 0;
+
+        bgCtx.beginPath();
+        bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        bgCtx.fillStyle = p.color;
+        bgCtx.globalAlpha = 0.45;
+        bgCtx.fill();
+      }
+      requestAnimationFrame(animateBg);
+    }
+
+    const confettiCanvas = document.getElementById("confettiCanvas");
+    const confCtx = confettiCanvas.getContext("2d");
+    let confettiPieces = [];
+
+    function launchConfetti(amount = 100) {
+      const colors = ["#FF3158", "#8B5CF6", "#FFD43B", "#22C55E", "#38BDF8"];
+      for (let i = 0; i < amount; i++) {
+        confettiPieces.push({
+          x: window.innerWidth / 2 + (Math.random() - 0.5) * 300,
+          y: window.innerHeight * 0.35,
+          w: Math.random() * 10 + 6,
+          h: Math.random() * 6 + 4,
+          vx: (Math.random() - 0.5) * 16,
+          vy: Math.random() * -14 - 4,
+          grav: 0.32,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1
+        });
+      }
+    }
+
+    function animateConfetti() {
+      confCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      for (let i = confettiPieces.length - 1; i >= 0; i--) {
+        const c = confettiPieces[i];
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vy += c.grav;
+        c.rot += c.vRot;
+        if (c.y > confettiCanvas.height + 30) {
+          confettiPieces.splice(i, 1);
+          continue;
+        }
+        confCtx.save();
+        confCtx.translate(c.x, c.y);
+        confCtx.rotate((c.rot * Math.PI) / 180);
+        confCtx.fillStyle = c.color;
+        confCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+        confCtx.restore();
+      }
+      requestAnimationFrame(animateConfetti);
+    }
+
+    // Boot Initialization
+    window.addEventListener("resize", resizeCanvases);
+    resizeCanvases();
+    initParticles();
+    animateBg();
+    animateConfetti();
+    bindMediaInputs();
+    loadPersistentSettings();
+    reloadAllCustomMediaFromDB();
+    renderProgressBar();
+  </script>
+</body>
+</html>
