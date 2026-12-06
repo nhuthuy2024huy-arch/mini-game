@@ -118,7 +118,6 @@
       to { background-position: 56.5px 0; }
     }
 
-    /* TOP NAVIGATION / CONTROL BAR */
     .top-bar {
       position: relative;
       z-index: 50;
@@ -159,7 +158,6 @@
       box-shadow: 0 0 12px rgba(255, 49, 88, 0.5);
     }
 
-    /* Progress Dots */
     .progress-track {
       display: flex;
       align-items: center;
@@ -217,7 +215,6 @@
       border-color: #fca5a5;
     }
 
-    /* Controls Group */
     .controls-group {
       display: flex;
       align-items: center;
@@ -299,7 +296,6 @@
       cursor: pointer;
     }
 
-    /* MAIN STAGE CONTAINER */
     .stage-container {
       position: relative;
       z-index: 10;
@@ -345,9 +341,6 @@
       100% { transform: translate(0) scale(1); filter: hue-rotate(0deg); }
     }
 
-    /* =====================================================
-       SLIDE 1: INTRO SCREEN
-       ===================================================== */
     .intro-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -483,9 +476,6 @@
       transform: translateY(-2px);
     }
 
-    /* =====================================================
-       PHOTOREALISTIC MEME CAT FRAME COMPONENT
-       ===================================================== */
     .meme-showcase-card {
       position: relative;
       width: 100%;
@@ -587,9 +577,6 @@
       backdrop-filter: blur(6px);
     }
 
-    /* =====================================================
-       SLIDE 2: RULES & WARNING
-       ===================================================== */
     .rules-grid {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
@@ -666,9 +653,6 @@
       to { border-color: var(--highlight-yellow); transform: scale(1.01); }
     }
 
-    /* =====================================================
-       SLIDES 3 - 12: 10 QUESTIONS ARENA
-       ===================================================== */
     .quiz-layout {
       display: flex;
       flex-direction: column;
@@ -1056,9 +1040,6 @@
       color: var(--highlight-yellow);
     }
 
-    /* =====================================================
-       SLIDE 13: SUMMARY & HALL OF FAME
-       ===================================================== */
     .summary-container {
       display: flex;
       flex-direction: column;
@@ -1234,9 +1215,6 @@
       padding-top: 6px;
     }
 
-    /* =====================================================
-       JUMPSCARE OVERLAY
-       ===================================================== */
     #jumpscareOverlay {
       position: fixed;
       inset: 0;
@@ -1304,9 +1282,6 @@
       75% { transform: translate(-6px, -4px); }
     }
 
-    /* =====================================================
-       MODALS: MEDIA MANAGER, REVIEW ANSWERS & FINALE
-       ===================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1363,7 +1338,6 @@
       border-left-color: var(--wrong-red);
     }
 
-    /* Media Manager Cards */
     .media-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -1472,7 +1446,6 @@
   <div class="boss-hazard-bar bottom"></div>
   <canvas id="confettiCanvas"></canvas>
 
-  <!-- Hidden File / Folder Inputs for Persistent Media Storage -->
   <input type="file" id="inputRightMedia" accept="image/*,audio/*" multiple style="display:none" />
   <input type="file" id="inputRightFolder" webkitdirectory directory multiple style="display:none" />
 
@@ -1482,19 +1455,14 @@
   <input type="file" id="inputJumpMedia" accept="image/*,audio/*" multiple style="display:none" />
   <input type="file" id="inputJumpFolder" webkitdirectory directory multiple style="display:none" />
 
-  <!-- =====================================================
-       TOP PERSISTENT BAR
-       ===================================================== -->
   <header class="top-bar">
     <div class="brand-mini" onclick="goHomeConfirm()" title="Về màn hình chính">
       <span class="badge-cat">🧬 SINH HỌC 11</span>
       <span>BÀI 13: BÀI TIẾT & NỘI MÔI</span>
     </div>
 
-    <!-- 10-Question Progress Bar -->
     <div class="progress-track" id="progressTrack"></div>
 
-    <!-- Right Controls -->
     <div class="controls-group">
       <div class="stat-pill" title="Số câu trả lời đúng">
         <span>🏆 ĐÚNG:</span>
@@ -1526,12 +1494,8 @@
     </div>
   </header>
 
-  <!-- =====================================================
-       MAIN STAGE
-       ===================================================== -->
   <main class="stage-container" id="stageContainer">
 
-    <!-- ================= SLIDE 1: MÀN CHÀO SÂN ================= -->
     <section class="screen active" id="screenIntro">
       <div class="intro-grid">
         <div>
@@ -1547,7 +1511,7 @@
             <span>"10 câu hỏi – 3 vòng đấu – 1 con Boss Thận & Nội Môi cuối cùng!"</span>
           </div>
           <p style="color: var(--text-muted); font-size: 1.02rem; margin-bottom: 22px; line-height: 1.5;">
-            Kiểm tra toàn diện kiến thức <strong>Cơ quan bài tiết, Cấu tạo Nephron, Lọc – Tái hấp thu, Chỉ số nội môi, Thận – Gan – Phổi & Đọc xét nghiệm máu</strong>. Hỗ trợ tải thư mục ảnh/âm thanh riêng và <strong>tự động lưu vĩnh viễn</strong> ngay cả khi tắt trình duyệt!
+            Kiểm tra toàn diện kiến thức <strong>Cơ quan bài tiết, Cấu tạo Nephron, Lọc – Tái hấp thu, Chỉ số nội môi, Thận – Gan – Phổi & Đọc xét nghiệm máu</strong>. Đã tích hợp sẵn âm thanh mèo vui khi đúng và mèo tức giận khi sai!
           </p>
           <div class="cta-row">
             <button class="btn-primary-giant" onclick="goToRulesSlide()">
@@ -1577,7 +1541,6 @@
       </div>
     </section>
 
-    <!-- ================= SLIDE 2: THỂ LỆ VÀ CẢNH BÁO ================= -->
     <section class="screen" id="screenRules">
       <div class="rules-grid">
         <div style="display:flex; flex-direction:column; justify-content:space-between;">
@@ -1587,12 +1550,12 @@
               <li><span class="rule-num">1</span> Gồm <strong>10 câu hỏi trắc nghiệm</strong> bám sát trọn vẹn nội dung Bài 13 SGK Sinh học 11.</li>
               <li><span class="rule-num">2</span> Chia làm <strong>3 vòng đấu</strong>: Vòng 1 Khởi động (Câu 1–3), Vòng 2 Căng não (Câu 4–7), Vòng 3 Boss Cuối (Câu 8–10).</li>
               <li><span class="rule-num">3</span> Chọn đáp án <strong>A, B, C, D</strong> và bấm <strong>Xác nhận / Mở đáp án</strong> để nghe phán quyết.</li>
-              <li><span class="rule-num">4</span> Trả lời đúng hiện ảnh/âm thanh ăn mừng 200 IQ; trả lời sai hoặc gặp Boss sẽ kích hoạt <strong>Jumpscare Mèo Hù</strong>!</li>
-              <li><span class="rule-num">5</span> Bấm nút <strong>📁 Kho Ảnh/Âm Thanh</strong> trên thanh menu để tải cả thư mục ảnh/nhạc của bạn – <strong>tự động lưu trong trình duyệt, tắt file mở lại vẫn còn nguyên!</strong></li>
+              <li><span class="rule-num">4</span> Trả lời <strong>ĐÚNG</strong> phát tiếng mèo vui; trả lời <strong>SAI</strong> hoặc gặp Boss phát tiếng mèo tức giận & Jumpscare!</li>
+              <li><span class="rule-num">5</span> Bấm nút <strong>📁 Kho Ảnh/Âm Thanh</strong> trên thanh menu nếu muốn tải thêm bộ ảnh/nhạc tùy chỉnh của riêng bạn.</li>
             </ul>
 
             <div class="warning-box-neon">
-              ⚠️ CẢNH BÁO: HÃY GIỮ ÁP SUẤT THẨM THẤU & NHỊP TIM ỔN ĐỊNH! ĐỪNG ĐỂ MÈO BẮT QUẢ TANG CHỌN SAI NHÉ!
+              ⚠️ CẢNH BÁO: HÃY GIỮ ÁP SUẤT THẨM THẤU & NHỊP TIM ỔN ĐỊNH! CHỌN SAI LÀ MÈO GIẬN ĐẤY NHÉ!
             </div>
           </div>
 
@@ -1621,7 +1584,6 @@
       </div>
     </section>
 
-    <!-- ================= SLIDES 3 TO 12: 10 CÂU HỎI ================= -->
     <section class="screen" id="screenQuiz">
       <div class="quiz-layout">
         
@@ -1710,7 +1672,6 @@
       </div>
     </section>
 
-    <!-- ================= SLIDE 13: MÀN HÌNH TỔNG KẾT ================= -->
     <section class="screen" id="screenSummary">
       <div class="summary-container">
         <div class="summary-top-banner">
@@ -1831,9 +1792,6 @@
 
   </main>
 
-  <!-- =====================================================
-       JUMPSCARE OVERLAY
-       ===================================================== -->
   <div id="jumpscareOverlay">
     <div class="jumpscare-cat-wrap">
       <img 
@@ -1848,9 +1806,6 @@
     </div>
   </div>
 
-  <!-- =====================================================
-       MODAL 1: QUẢN LÝ KHO ẢNH & ÂM THANH TÙY CHỈNH (LƯU VĨNH VIỄN INDEXEDDB)
-       ===================================================== -->
   <div class="modal-backdrop" id="mediaManagerModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -1862,7 +1817,7 @@
       <div class="modal-body">
         <div class="storage-bar-wrap">
           <div>
-            <strong>💾 Bộ nhớ cục bộ (IndexedDB):</strong> Tất cả thư mục ảnh & file âm thanh bạn tải lên sẽ được lưu trực tiếp trong trình duyệt. <strong>Khi tắt tab hoặc mở lại file HTML này lần sau, dữ liệu vẫn còn nguyên 100%!</strong> (Nếu tải nhiều file trong 1 mục, game sẽ phát ngẫu nhiên mỗi lần trả lời).
+            <strong>💾 Bộ nhớ cục bộ (IndexedDB):</strong> Mặc định đã tích hợp sẵn âm thanh <strong>cat_meow.mp3</strong> (khi đúng) và <strong>cat_angry.mp3</strong> (khi sai). Bạn vẫn có thể tải thêm thư mục ảnh/âm thanh của riêng mình và dữ liệu sẽ được lưu vĩnh viễn!
           </div>
           <div style="display:flex; gap:8px;">
             <span id="storageQuotaLabel" style="font-weight:800; color:var(--correct-green);">Đang kiểm tra bộ nhớ...</span>
@@ -1871,14 +1826,13 @@
         </div>
 
         <div class="media-grid">
-          <!-- SLOT 1: KHI TRẢ LỜI ĐÚNG -->
           <div class="media-slot-card">
             <div class="media-slot-title">
-              <span>✅ 1. Khi Trả Lời ĐÚNG</span>
+              <span>✅ 1. Khi Trả Lời ĐÚNG (cat_meow.mp3)</span>
               <span class="media-status-badge empty" id="statusRight">Mặc định</span>
             </div>
             <p style="font-size:0.85rem; color:var(--text-muted);">
-              Chọn cả thư mục hoặc nhiều file ảnh (.jpg, .png, .gif, .webp) và âm thanh (.mp3, .wav, .ogg) ăn mừng.
+              Mặc định phát tiếng mèo vui (<strong>cat_meow.mp3</strong>). Có thể tải thêm ảnh/nhạc riêng của bạn.
             </p>
             <div class="media-btn-row">
               <button class="ctrl-btn active-toggle" onclick="document.getElementById('inputRightFolder').click()">📂 Tải Thư Mục</button>
@@ -1887,18 +1841,17 @@
               <button class="ctrl-btn off-toggle" onclick="clearCategoryMedia('right')">✖ Xóa</button>
             </div>
             <div class="media-preview-strip" id="previewRight">
-              <span style="font-size:0.8rem; color:var(--text-muted);">Chưa có file tùy chỉnh (đang dùng mèo mặc định)</span>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Đang dùng cat_meow.mp3 mặc định</span>
             </div>
           </div>
 
-          <!-- SLOT 2: KHI TRẢ LỜI SAI -->
           <div class="media-slot-card">
             <div class="media-slot-title">
-              <span>❌ 2. Khi Trả Lời SAI</span>
+              <span>❌ 2. Khi Trả Lời SAI (cat_angry.mp3)</span>
               <span class="media-status-badge empty" id="statusWrong">Mặc định</span>
             </div>
             <p style="font-size:0.85rem; color:var(--text-muted);">
-              Chọn thư mục ảnh meme trêu chọc và âm thanh hài hước (Bruh, Oh no, tiếng mèo khóc...) khi chọn sai.
+              Mặc định phát tiếng mèo tức giận (<strong>cat_angry.mp3</strong>). Có thể tải thêm ảnh/nhạc riêng của bạn.
             </p>
             <div class="media-btn-row">
               <button class="ctrl-btn active-toggle" onclick="document.getElementById('inputWrongFolder').click()">📂 Tải Thư Mục</button>
@@ -1907,18 +1860,17 @@
               <button class="ctrl-btn off-toggle" onclick="clearCategoryMedia('wrong')">✖ Xóa</button>
             </div>
             <div class="media-preview-strip" id="previewWrong">
-              <span style="font-size:0.8rem; color:var(--text-muted);">Chưa có file tùy chỉnh (đang dùng mèo mặc định)</span>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Đang dùng cat_angry.mp3 mặc định</span>
             </div>
           </div>
 
-          <!-- SLOT 3: JUMPSCARE (ÂM THANH & ẢNH HÙ) -->
           <div class="media-slot-card">
             <div class="media-slot-title">
               <span>👻 3. Âm Thanh & Ảnh JUMPSCARE</span>
               <span class="media-status-badge empty" id="statusJumpscare">Mặc định</span>
             </div>
             <p style="font-size:0.85rem; color:var(--text-muted);">
-              Chọn thư mục ảnh hù giật mình và âm thanh Jumpscare (tiếng hét, còi, mèo gào...) khi gặp câu bẫy hoặc Boss!
+              Mặc định dùng tiếng mèo tức giận (<strong>cat_angry.mp3</strong>) khi hù/gặp Boss. Có thể tải thêm ảnh/nhạc riêng.
             </p>
             <div class="media-btn-row">
               <button class="ctrl-btn active-toggle" onclick="document.getElementById('inputJumpFolder').click()">📂 Tải Thư Mục</button>
@@ -1927,7 +1879,7 @@
               <button class="ctrl-btn off-toggle" onclick="clearCategoryMedia('jumpscare')">✖ Xóa</button>
             </div>
             <div class="media-preview-strip" id="previewJumpscare">
-              <span style="font-size:0.8rem; color:var(--text-muted);">Chưa có file tùy chỉnh (đang dùng mèo & âm mặc định)</span>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Đang dùng cat_angry.mp3 mặc định</span>
             </div>
           </div>
         </div>
@@ -1935,9 +1887,6 @@
     </div>
   </div>
 
-  <!-- =====================================================
-       MODAL 2: XEM LẠI ĐÁP ÁN 10 CÂU
-       ===================================================== -->
   <div class="modal-backdrop" id="reviewModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -1950,9 +1899,6 @@
     </div>
   </div>
 
-  <!-- =====================================================
-       MODAL 3: KẾT THÚC BÀI THUYẾT TRÌNH
-       ===================================================== -->
   <div class="modal-backdrop" id="finaleModal">
     <div class="modal-card" style="max-width: 760px; text-align:center; padding: 36px;">
       <div style="width: 240px; height: 200px; margin: 0 auto 20px; border-radius: 22px; overflow:hidden; border: 3px solid var(--highlight-yellow); box-shadow: var(--yellow-glow);">
@@ -1980,21 +1926,37 @@
     </div>
   </div>
 
-  <!-- =====================================================
-       JAVASCRIPT ENGINE: INDEXEDDB PERSISTENCE, AUDIO, QUIZ
-       ===================================================== -->
   <script>
     /**************************************************************
-     * 1. PERSISTENT STORAGE ENGINE (INDEXEDDB + LOCALSTORAGE)
-     * Tự động lưu trữ toàn bộ ảnh & âm thanh người dùng tải lên
-     * (kể cả khi tải nguyên thư mục) -> tắt file mở lại vẫn còn!
+     * TÍCH HỢP SẴN 2 FILE ÂM THANH MÈO CỦA BẠN:
+     * - cat_angry.mp3 : tiếng mèo tức giận (dùng khi TRẢ LỜI SAI)
+     * - cat_meow.mp3  : tiếng mèo vui (dùng khi TRẢ LỜI ĐÚNG)
      **************************************************************/
+    const BUILTIN_CAT_AUDIO = {
+      cat_angry: "./cat_angry.mp3",
+      cat_meow: "./cat_meow.mp3"
+    };
+
+    function playBuiltinCatAudio(soundKey) {
+      if (!gameState.soundEnabled || gameState.volume <= 0) return false;
+      const src = BUILTIN_CAT_AUDIO[soundKey];
+      if (!src) return false;
+      stopAllCustomAudios();
+      const audio = new Audio(src);
+      audio.volume = Math.min(1, Math.max(0, gameState.volume));
+      activeAudioElements.push(audio);
+      audio.play().catch(err => {
+        console.warn("Builtin cat audio fallback to WebAudio:", err);
+        playSound(soundKey === "cat_meow" ? "ting" : "catScreech");
+      });
+      return true;
+    }
+
     const DB_NAME = "MeoMemeSinhHoc11_DB";
     const DB_VERSION = 1;
     const STORE_NAME = "customMediaStore";
     const SETTINGS_KEY = "MeoMemeSinhHoc11_Settings_v1";
 
-    // Runtime cache of Object URLs created from IndexedDB Blobs
     const customMediaPool = {
       right: { images: [], audios: [] },
       wrong: { images: [], audios: [] },
@@ -2094,7 +2056,6 @@
     }
 
     async function reloadAllCustomMediaFromDB() {
-      // Revoke old object URLs to prevent memory leaks
       ["right", "wrong", "jumpscare"].forEach(cat => {
         customMediaPool[cat].images.forEach(item => URL.revokeObjectURL(item.url));
         customMediaPool[cat].audios.forEach(item => URL.revokeObjectURL(item.url));
@@ -2146,12 +2107,12 @@
 
     function updateMediaManagerUI() {
       const map = [
-        { key: "right", statusId: "statusRight", previewId: "previewRight" },
-        { key: "wrong", statusId: "statusWrong", previewId: "previewWrong" },
-        { key: "jumpscare", statusId: "statusJumpscare", previewId: "previewJumpscare" }
+        { key: "right", statusId: "statusRight", previewId: "previewRight", defaultText: "Đang dùng cat_meow.mp3 mặc định" },
+        { key: "wrong", statusId: "statusWrong", previewId: "previewWrong", defaultText: "Đang dùng cat_angry.mp3 mặc định" },
+        { key: "jumpscare", statusId: "statusJumpscare", previewId: "previewJumpscare", defaultText: "Đang dùng cat_angry.mp3 mặc định" }
       ];
 
-      map.forEach(({ key, statusId, previewId }) => {
+      map.forEach(({ key, statusId, previewId, defaultText }) => {
         const imgs = customMediaPool[key].images;
         const auds = customMediaPool[key].audios;
         const badge = document.getElementById(statusId);
@@ -2160,7 +2121,7 @@
         if (imgs.length === 0 && auds.length === 0) {
           badge.textContent = "Mặc định";
           badge.classList.add("empty");
-          preview.innerHTML = `<span style="font-size:0.8rem; color:var(--text-muted);">Chưa có file tùy chỉnh (đang dùng dữ liệu mặc định)</span>`;
+          preview.innerHTML = `<span style="font-size:0.8rem; color:var(--text-muted);">${defaultText}</span>`;
         } else {
           badge.textContent = `${imgs.length} ảnh • ${auds.length} âm thanh`;
           badge.classList.remove("empty");
@@ -2208,14 +2169,14 @@
       const { imgUrl, audioUrl } = getRandomCustomMedia(category);
       if (category === "jumpscare") {
         if (audioUrl) playCustomAudioUrl(audioUrl);
-        else playSound("catScreech");
+        else playBuiltinCatAudio("cat_angry");
         triggerJumpscare("👻 TEST JUMPSCARE CỦA BẠN!", imgUrl || REAL_CAT_MEMES.screamingWhiteCat, true);
         return;
       }
       if (audioUrl) {
         playCustomAudioUrl(audioUrl);
       } else {
-        playSound(category === "right" ? "ting" : "bruh");
+        playBuiltinCatAudio(category === "right" ? "cat_meow" : "cat_angry");
       }
       if (imgUrl) {
         triggerJumpscare(
@@ -2226,7 +2187,6 @@
       }
     }
 
-    // Bind input listeners for files and folders
     function bindMediaInputs() {
       const bindings = [
         { id: "inputRightMedia", cat: "right" },
@@ -2245,7 +2205,6 @@
       });
     }
 
-    // Save & Load user preferences + Hall of Fame in localStorage
     function savePersistentSettings() {
       const data = {
         timerEnabled: gameState.timerEnabled,
@@ -2290,9 +2249,6 @@
       } catch (e) {}
     }
 
-    /**************************************************************
-     * 2. DEFAULT PHOTOREALISTIC CAT MEME GALLERY
-     **************************************************************/
     const REAL_CAT_MEMES = {
       coolSunglasses: "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=1000&q=85",
       intenseStare: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1000&q=85",
@@ -2328,11 +2284,7 @@
       imgEl.src = canvas.toDataURL();
     }
 
-    /**************************************************************
-     * 3. 10 CÂU HỎI SINH HỌC 11 - BÀI 13: BÀI TIẾT & CÂN BẰNG NỘI MÔI
-     **************************************************************/
     const QUESTIONS_DATA = [
-      // ================= VÒNG 1: KHỞI ĐỘNG (CÂU 1 - 3) =================
       {
         id: 1,
         roundNum: 1,
@@ -2364,11 +2316,11 @@
           img: REAL_CAT_MEMES.cryingSadCat,
           top: "Ủa alo?!",
           bottom: "PHỔI THẢI CO₂, TIÊU HÓA THẢI BILIRUBIN MÀ! 😿",
-          tag: "😿 MÈO KHÓC THÉT VÌ BẠN NHẦM!"
+          tag: "😿 MÈO TỨC GIẬN VÌ BẠN NHẦM!"
         },
         revealMsg: "CHÍNH XÁC! PHỔI – THẬN – DA – HỆ TIÊU HÓA!",
-        soundTypeRight: "ting",
-        soundTypeWrong: "bruh",
+        soundTypeRight: "cat_meow",
+        soundTypeWrong: "cat_angry",
         jumpscareOnWrong: false
       },
       {
@@ -2402,11 +2354,11 @@
           img: REAL_CAT_MEMES.screamingWhiteCat,
           top: "BRUHHH!",
           bottom: "PHẢI LỌC Ở CẦU THẬN TRƯỚC CHỨ!",
-          tag: "🙀 MÈO TRỢN MẮT NGƠ NGÁC!"
+          tag: "🙀 MÈO TỨC GIẬN TRỢN MẮT!"
         },
         revealMsg: "ĐÚNG RỒI! LỌC Ở CẦU THẬN → TÁI HẤP THU → TIẾT CHẤT THẢI!",
-        soundTypeRight: "ting",
-        soundTypeWrong: "bruh",
+        soundTypeRight: "cat_meow",
+        soundTypeWrong: "cat_angry",
         jumpscareOnWrong: false
       },
       {
@@ -2440,16 +2392,14 @@
           img: REAL_CAT_MEMES.wideEyedShock,
           top: "HÙ! CHỌN NHẦM RỒI!",
           bottom: "99% NƯỚC ĐƯỢC TÁI HẤP THU Ở ỐNG THẬN NHÉ!",
-          tag: "👻 BỊ MÈO HÙ VÌ QUÊN TÁI HẤP THU!"
+          tag: "👻 MÈO TỨC GIẬN HÙ VÌ QUÊN TÁI HẤP THU!"
         },
         revealMsg: "CHÍNH XÁC! ỐNG THẬN TÁI HẤP THU KHOẢNG 99% NƯỚC & CHẤT CẦN THIẾT!",
-        soundTypeRight: "ting",
-        soundTypeWrong: "jumpscareLight",
+        soundTypeRight: "cat_meow",
+        soundTypeWrong: "cat_angry",
         jumpscareOnWrong: true,
         jumpscareCaption: "🙀 NẾU KHÔNG TÁI HẤP THU 99% THÌ CƠ THỂ MẤT HẾT NƯỚC RỒI!"
       },
-
-      // ================= VÒNG 2: CĂNG NÃO (CÂU 4 - 7) =================
       {
         id: 4,
         roundNum: 2,
@@ -2481,11 +2431,11 @@
           img: REAL_CAT_MEMES.cryingSadCat,
           top: "OH NOOO!",
           bottom: "ASTT 300 mOsm/L, pH 7,35, GLUCOSE 3,9-6,4 mmol/L MÀ!",
-          tag: "😿 TIẾNG 'OH NO' VANG LÊN..."
+          tag: "😿 MÈO TỨC GIẬN VÌ SAI CHỈ SỐ!"
         },
         revealMsg: "CHUẨN XÁC! ASTT 300 mOsm/L – pH 7,35 – GLUCOSE 3,9–6,4 mmol/L!",
-        soundTypeRight: "ting",
-        soundTypeWrong: "ohNo",
+        soundTypeRight: "cat_meow",
+        soundTypeWrong: "cat_angry",
         jumpscareOnWrong: false
       },
       {
@@ -2512,18 +2462,18 @@
           img: REAL_CAT_MEMES.screamingWhiteCat,
           top: "TIẾP NHẬN → ĐIỀU KHIỂN → THỰC HIỆN!",
           bottom: "👉 CHÍNH XÁC LÀ ẺM!",
-          tag: "👉 MÈO CHỈ TAY: 'CHÍNH XÁC LÀ ẺM'",
+          tag: "👉 MÈO VUI MỪNG: 'CHÍNH XÁC LÀ ẺM'",
           fx: ""
         },
         wrongMeme: {
           img: REAL_CAT_MEMES.wideEyedShock,
           top: "SAI TRÌNH TỰ RỒI!",
           bottom: "TIẾP NHẬN → ĐIỀU KHIỂN → THỰC HIỆN MỚI ĐÚNG!",
-          tag: "🙀 HÙ GIẬT MÌNH VÌ ĐẢO THỨ TỰ!"
+          tag: "🙀 MÈO TỨC GIẬN HÙ VÌ ĐẢO THỨ TỰ!"
         },
         revealMsg: "TIẾP NHẬN KÍCH THÍCH → ĐIỀU KHIỂN → THỰC HIỆN (LIÊN HỆ NGƯỢC)!",
-        soundTypeRight: "ting",
-        soundTypeWrong: "jumpscareLight",
+        soundTypeRight: "cat_meow",
+        soundTypeWrong: "cat_angry",
         jumpscareOnWrong: true,
         jumpscareCaption: "🙀 CHƯA TIẾP NHẬN KÍCH THÍCH SAO ĐIỀU KHIỂN ĐƯỢC HẢ?!"
       },
@@ -2558,11 +2508,11 @@
           img: REAL_CAT_MEMES.screamingWhiteCat,
           top: "MEOWWW! NHẦM HORMONE RỒI!",
           bottom: "ĐƯỜNG TĂNG PHẢI TIẾT INSULIN NHÉ!",
-          tag: "😾 TIẾNG MÈO KÊU GIẬT MÌNH!"
+          tag: "😾 MÈO TỨC GIẬN KÊU GIẬT MÌNH!"
         },
         revealMsg: "INSULIN KÍCH THÍCH GAN CHUYỂN GLUCOSE THÀNH GLYCOGEN DỰ TRỮ!",
-        soundTypeRight: "ting",
-        soundTypeWrong: "catScreech",
+        soundTypeRight: "cat_meow",
+        soundTypeWrong: "cat_angry",
         jumpscareOnWrong: true,
         jumpscareCaption: "😾 GLUCAGON LÀ LÚC ĐÓI! ĐƯỜNG TĂNG PHẢI LÀ INSULIN CHỨ!"
       },
@@ -2595,17 +2545,15 @@
         },
         wrongMeme: {
           img: REAL_CAT_MEMES.cryingSadCat,
-          top: "*VỖ TAY LẸT ĐẸT...*",
+          top: "GRRRRRR!",
           bottom: "PHỔI THẢI CO₂, THẬN THẢI H⁺ & TÁI HẤP THU HCO₃⁻!",
-          tag: "👏 TIẾNG VỖ TAY LẸT ĐẸT..."
+          tag: "😾 MÈO TỨC GIẬN VÌ TRẢ LỜI SAI!"
         },
         revealMsg: "TUYỆT VỜI! PHỔI THẢI CO₂ – THẬN ĐIỀU HÒA H⁺ VÀ HCO₃⁻!",
-        soundTypeRight: "ting",
-        soundTypeWrong: "sadClap",
+        soundTypeRight: "cat_meow",
+        soundTypeWrong: "cat_angry",
         jumpscareOnWrong: false
       },
-
-      // ================= VÒNG 3: BOSS CUỐI (CÂU 8 - 10) =================
       {
         id: 8,
         roundNum: 3,
@@ -2637,11 +2585,11 @@
           img: REAL_CAT_MEMES.screamingWhiteCat,
           top: "CHẨN ĐOÁN NHẦM RỒI!",
           bottom: "GLUCOSE 9,2 mmol/L LÀ CAO VƯỢT CHUẨN ĐẤY!",
-          tag: "🙀 MÈO BOSS HÙ VÌ ĐỌC NHẦM CHỈ SỐ!"
+          tag: "🙀 MÈO BOSS TỨC GIẬN HÙ VÌ ĐỌC NHẦM CHỈ SỐ!"
         },
         revealMsg: "CHÍNH XÁC! GLUCOSE 9,2 mmol/L VƯỢT NGƯỠNG CHUẨN (3,9–6,4 mmol/L)!",
-        soundTypeRight: "ting",
-        soundTypeWrong: "jumpscareLight",
+        soundTypeRight: "cat_meow",
+        soundTypeWrong: "cat_angry",
         jumpscareOnWrong: true,
         jumpscareCaption: "🙀 BÁC SĨ MÈO HÙ! GLUCOSE 9,2 LÀ TĂNG ĐƯỜNG HUYẾT MÀ!"
       },
@@ -2676,11 +2624,11 @@
           img: REAL_CAT_MEMES.screamingWhiteCat,
           top: "UREA & CREATININ Ứ ĐỌNG!",
           bottom: "ĐÓ LÀ DẤU HIỆU CỦA SUY THẬN NHÉ!",
-          tag: "🙀 MÈO BOSS HÙ!"
+          tag: "🙀 MÈO BOSS TỨC GIẬN HÙ!"
         },
         revealMsg: "CHUẨN XÁC! UREA & CREATININ TĂNG CAO DO SUY GIẢM CHỨC NĂNG LỌC CỦA THẬN!",
-        soundTypeRight: "ting",
-        soundTypeWrong: "catScreech",
+        soundTypeRight: "cat_meow",
+        soundTypeWrong: "cat_angry",
         jumpscareOnWrong: true,
         jumpscareCaption: "😾 UREA VÀ CREATININ DO THẬN LỌC! TĂNG CAO LÀ SUY THẬN ĐẤY!"
       },
@@ -2715,19 +2663,16 @@
           img: REAL_CAT_MEMES.screamingWhiteCat,
           top: "ĐÁNG SỢ THẬT!",
           bottom: "ĐÁP ÁN ĐÚNG LÀ C NHÉ! ĐỪNG NHỊN TIỂU HAY LẠM DỤNG THUỐC!",
-          tag: "🙀 MÈO BOSS TRỢN MẮT: 'ĐÁNG SỢ THẬT!'"
+          tag: "🙀 MÈO BOSS TỨC GIẬN: 'ĐÁNG SỢ THẬT!'"
         },
         revealMsg: "CHÚC MỪNG! BẠN ĐÃ HOÀN THÀNH TOÀN BỘ 10 CÂU HỎI BÀI 13!",
-        soundTypeRight: "bossDefeat",
-        soundTypeWrong: "bossDefeat",
+        soundTypeRight: "cat_meow",
+        soundTypeWrong: "cat_angry",
         alwaysJumpscareOnReveal: true,
         jumpscareCaption: "🙀 ĐÁNG SỢ THẬT! BẠN ĐÃ CHINH PHỤC TRÙM CUỐI BÀI 13!"
       }
     ];
 
-    /**************************************************************
-     * 4. GAME STATE MANAGEMENT
-     **************************************************************/
     const gameState = {
       currentQuestionIdx: 0,
       selectedOption: null,
@@ -2743,9 +2688,6 @@
       bossPulseInterval: null
     };
 
-    /**************************************************************
-     * 5. WEB AUDIO API SOUND ENGINE (FALLBACK WHEN NO CUSTOM AUDIO)
-     **************************************************************/
     let audioCtx = null;
 
     function initAudio() {
@@ -2800,57 +2742,7 @@
           osc.stop(now + idx * 0.09 + 0.46);
         });
       }
-      else if (type === "bruh") {
-        const osc = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(135, now);
-        osc.frequency.exponentialRampToValueAtTime(65, now + 0.55);
-        g.gain.setValueAtTime(0.45, now);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
-        osc.connect(g);
-        g.connect(masterGain);
-        osc.start(now);
-        osc.stop(now + 0.6);
-      }
-      else if (type === "ohNo") {
-        const freqs = [440, 392, 349.23, 293.66];
-        freqs.forEach((f, i) => {
-          const osc = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
-          osc.type = "square";
-          osc.frequency.setValueAtTime(f, now + i * 0.14);
-          g.gain.setValueAtTime(0.22, now + i * 0.14);
-          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.18);
-          osc.connect(g);
-          g.connect(masterGain);
-          osc.start(now + i * 0.14);
-          osc.stop(now + i * 0.14 + 0.19);
-        });
-      }
-      else if (type === "sadClap") {
-        [0, 0.28, 0.62, 1.02].forEach((offset) => {
-          const bufferSize = audioCtx.sampleRate * 0.06;
-          const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-          const data = buffer.getChannelData(0);
-          for (let i = 0; i < bufferSize; i++) {
-            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.3));
-          }
-          const noise = audioCtx.createBufferSource();
-          noise.buffer = buffer;
-          const filter = audioCtx.createBiquadFilter();
-          filter.type = "bandpass";
-          filter.frequency.setValueAtTime(1100, now + offset);
-          const g = audioCtx.createGain();
-          g.gain.setValueAtTime(0.45, now + offset);
-          g.gain.exponentialRampToValueAtTime(0.01, now + offset + 0.06);
-          noise.connect(filter);
-          filter.connect(g);
-          g.connect(masterGain);
-          noise.start(now + offset);
-        });
-      }
-      else if (type === "catScreech" || type === "jumpscareLight" || type === "bossDefeat") {
+      else if (type === "catScreech") {
         const osc1 = audioCtx.createOscillator();
         const osc2 = audioCtx.createOscillator();
         const g = audioCtx.createGain();
@@ -2949,9 +2841,6 @@
       }
     }
 
-    /**************************************************************
-     * 6. JUMPSCARE CONTROLLER (USES CUSTOM JUMPSCARE FOLDER IF SET)
-     **************************************************************/
     function triggerJumpscare(customCaption, fallbackImgUrl, forceShow = false) {
       if (!gameState.jumpscareEnabled && !forceShow) return;
 
@@ -2976,7 +2865,7 @@
     function testAudioAndSpook() {
       const customJump = getRandomCustomMedia("jumpscare");
       if (!playCustomAudioUrl(customJump.audioUrl)) {
-        playSound("catScreech");
+        playBuiltinCatAudio("cat_angry");
       }
       triggerJumpscare(
         "😼 TEST THỬ ĐỘ GIẬT MÌNH! ĐÃ SẴN SÀNG CHƯA?!",
@@ -2985,9 +2874,6 @@
       );
     }
 
-    /**************************************************************
-     * 7. NAVIGATION & QUIZ FLOW ENGINE
-     **************************************************************/
     function renderProgressBar() {
       const track = document.getElementById("progressTrack");
       track.innerHTML = "";
@@ -3137,7 +3023,6 @@
         btn.classList.toggle("selected-pending", l === letter);
       });
 
-      const q = QUESTIONS_DATA[gameState.currentQuestionIdx];
       document.getElementById("feedbackMainMsg").textContent =
         `🔒 Đã chọn tạm đáp án [${letter}].`;
       document.getElementById("feedbackSubMsg").textContent =
@@ -3185,14 +3070,13 @@
         }
       });
 
-      // Custom media priority: Right folder -> Wrong folder -> Jumpscare folder
       const customRight = getRandomCustomMedia("right");
       const customWrong = getRandomCustomMedia("wrong");
       const customJump = getRandomCustomMedia("jumpscare");
 
       if (q.alwaysJumpscareOnReveal) {
         if (!playCustomAudioUrl(customJump.audioUrl)) {
-          playSound(q.soundTypeRight);
+          playBuiltinCatAudio(isRight ? "cat_meow" : "cat_angry");
         }
         triggerJumpscare(
           q.jumpscareCaption,
@@ -3205,7 +3089,7 @@
         updateQuizMemeBox(chosenSideImg, targetMeme.top, targetMeme.bottom, targetMeme.tag, "", "👹 BOSS REACTION");
       } else if (isRight) {
         if (!playCustomAudioUrl(customRight.audioUrl)) {
-          playSound(q.soundTypeRight);
+          playBuiltinCatAudio("cat_meow");
         }
         updateQuizMemeBox(
           customRight.imgUrl || q.postMeme.img,
@@ -3219,7 +3103,7 @@
         if (q.jumpscareOnWrong) {
           if (!playCustomAudioUrl(customJump.audioUrl)) {
             if (!playCustomAudioUrl(customWrong.audioUrl)) {
-              playSound(q.soundTypeWrong);
+              playBuiltinCatAudio("cat_angry");
             }
           }
           triggerJumpscare(
@@ -3228,7 +3112,7 @@
           );
         } else {
           if (!playCustomAudioUrl(customWrong.audioUrl)) {
-            playSound(q.soundTypeWrong);
+            playBuiltinCatAudio("cat_angry");
           }
         }
         updateQuizMemeBox(
@@ -3237,7 +3121,7 @@
           q.wrongMeme.bottom,
           q.wrongMeme.tag,
           "",
-          "😹 MÈO TROLL"
+          "😾 MÈO GIẬN"
         );
       }
 
@@ -3277,9 +3161,6 @@
       launchConfetti(140);
     }
 
-    /**************************************************************
-     * 8. 20-SECOND COUNTDOWN TIMER
-     **************************************************************/
     function startQuestionTimer() {
       stopQuestionTimer();
       const widget = document.getElementById("timerWidget");
@@ -3310,7 +3191,7 @@
         if (gameState.timeLeft <= 0) {
           stopQuestionTimer();
           text.textContent = "HẾT GIỜ!";
-          playSound("bruh");
+          playBuiltinCatAudio("cat_angry");
           document.getElementById("memeStatusTag").textContent = "⏰ HẾT 20 GIÂY! CHỐT ĐÁP ÁN NGAY NÀO!";
         }
       }, 1000);
@@ -3330,9 +3211,6 @@
       }
     }
 
-    /**************************************************************
-     * 9. SETTINGS TOGGLES & MODALS
-     **************************************************************/
     function toggleTimerSetting(skipSave = false) {
       gameState.timerEnabled = !gameState.timerEnabled;
       const btn = document.getElementById("btnToggleTimer");
@@ -3452,9 +3330,6 @@
       document.getElementById("finaleModal").classList.remove("active");
     }
 
-    /**************************************************************
-     * 10. KEYBOARD SHORTCUTS
-     **************************************************************/
     window.addEventListener("keydown", (e) => {
       if (document.activeElement && document.activeElement.tagName === "INPUT") {
         return;
@@ -3509,9 +3384,6 @@
       }
     });
 
-    /**************************************************************
-     * 11. PARTICLE BACKGROUND & CONFETTI ANIMATION ENGINE
-     **************************************************************/
     const bgCanvas = document.getElementById("bgCanvas");
     const bgCtx = bgCanvas.getContext("2d");
     let particles = [];
@@ -3602,7 +3474,6 @@
       requestAnimationFrame(animateConfetti);
     }
 
-    // Boot Initialization
     window.addEventListener("resize", resizeCanvases);
     resizeCanvases();
     initParticles();
